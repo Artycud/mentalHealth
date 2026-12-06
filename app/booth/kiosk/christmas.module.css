@@ -1,0 +1,451 @@
+/* The Christmas kiosk: a staged room (components/festival/christmas/Scene) with the
+   words in front of it.
+
+   Unlike the Loy Krathong kiosk, which is sized in vh, this one is drawn on a fixed
+   1180 × 820 stage (an iPad Air in landscape) and scaled to fit whatever it runs on:
+   the room is a composed picture, and a picture only stays composed if everything
+   in it scales together. A 4:3 iPad gets a taller stage (more wall), a wide screen
+   gets the wall colour at its sides. */
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #17663a;
+  /* Shared all day, hand to hand: no rubber-band, no text selection, no callout.
+     touch-action: none so a finger can brush the snow (pointer moves keep coming
+     instead of turning into a pan). */
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  width: 1180px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff8ec;
+  font-family: var(--font-body);
+  /* The wall: classic tartan, a warm light where the tree stands, darker corners. */
+  background:
+    radial-gradient(ellipse at 72% 44%, rgba(255, 226, 140, 0.32) 0%, transparent 46%),
+    radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.28) 100%),
+    repeating-linear-gradient(90deg, rgba(232, 66, 63, 0.2) 0 16px, transparent 16px 60px, rgba(255, 214, 107, 0.14) 60px 64px, transparent 64px 128px),
+    repeating-linear-gradient(0deg, rgba(232, 66, 63, 0.2) 0 16px, transparent 16px 60px, rgba(255, 214, 107, 0.14) 60px 64px, transparent 64px 128px),
+    linear-gradient(180deg, #1d7a44 0%, #16613a 100%);
+}
+
+/* Things arrive: a short rise as each screen comes in. Transform only, so every
+   frame, the first included, is fully visible. */
+@keyframes rise {
+  from { transform: translateY(26px) scale(0.985); }
+  to { transform: none; }
+}
+.rise { animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* A phrase of a headline: lines break between phrases, never inside one. */
+.phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ---- shared type ---- */
+
+.brand {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 248, 236, 0.9);
+}
+.note {
+  font-family: var(--font-note);
+  font-size: 21px;
+  line-height: 1.45;
+  color: #ffd66b;
+}
+.soft { color: rgba(255, 248, 236, 0.9); }
+
+/* ---- start screen ---- */
+
+.idle {
+  position: absolute;
+  left: 64px;
+  top: 116px;
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  /* Two lines: "เทศกาลคริสต์มาส ของฉัน" fits the first, so the button stays well
+     above the baseboard. */
+  font-size: 52px;
+  line-height: 1.2;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.25), 0 0 26px rgba(255, 214, 107, 0.5);
+}
+.titleAccent { color: #ffd66b; }
+.intro {
+  margin: 0;
+  max-width: 560px;
+  font-size: 21px;
+  line-height: 1.65;
+}
+.invite { margin: 0; max-width: 540px; }
+.startRow {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 10px;
+}
+.meta {
+  font-family: var(--font-note);
+  font-size: 20px;
+  color: rgba(255, 248, 236, 0.9);
+}
+
+/* The big red button, edged and glowing in gold. */
+.snowy { position: relative; }
+.primary {
+  min-height: 64px;
+  padding: 18px 40px;
+  border: 0;
+  border-radius: var(--r-primary);
+  background: #e8423f;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #8f1f1c, 0 0 0 4px #ffd66b, 0 0 34px 8px rgba(255, 214, 107, 0.55);
+  transition: transform var(--d-tap) var(--ease);
+}
+.primary:active { transform: translateY(3px); }
+.primarySmall {
+  min-height: 56px;
+  padding: 14px 34px;
+  font-size: 24px;
+}
+
+/* On the carpet beside the presents, pointing up at the tree: clear of the window. */
+.treeHint {
+  position: absolute;
+  left: 990px;
+  bottom: 84px;
+  width: 170px;
+  margin: 0;
+  font-family: var(--font-note);
+  font-size: 18px;
+  line-height: 1.35;
+  color: #fff8ec;
+  transform: rotate(-4deg);
+  text-shadow: 0 0 12px rgba(255, 214, 107, 0.7);
+  pointer-events: none;
+}
+.treeHost {
+  position: absolute;
+  left: 630px;
+  bottom: 30px;
+  width: 440px;
+  height: 580px;
+}
+
+.foot {
+  position: absolute;
+  left: 64px;
+  right: 64px;
+  bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff8ec;
+}
+.footQuiz { bottom: 18px; font-size: 17px; }
+
+/* ---- snow you can brush off (on a card, a button, the question's picture) ---- */
+
+.snow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 30px;
+  pointer-events: none;
+}
+.snow i {
+  position: absolute;
+  background: #fff;
+  border-radius: 60% 60% 40% 40% / 90% 90% 30% 30%;
+  box-shadow: inset 0 -4px 0 #d6ebfa, 0 2px 0 rgba(27, 43, 94, 0.15);
+  transition: transform 950ms cubic-bezier(0.3, 0.7, 0.4, 1), opacity 950ms;
+}
+.snow i:nth-child(1) { left: 3%; top: 1px; width: 36%; height: 26px; }
+.snow i:nth-child(2) { left: 33%; top: -3px; width: 36%; height: 30px; transition-duration: 1050ms; }
+.snow i:nth-child(3) { left: 63%; top: 2px; width: 34%; height: 24px; transition-duration: 900ms; }
+.snowGone i { opacity: 0; }
+.snowGone i:nth-child(1) { transform: translate(-40px, 70px) rotate(-22deg); }
+.snowGone i:nth-child(2) { transform: translate(6px, 90px) rotate(10deg); }
+.snowGone i:nth-child(3) { transform: translate(46px, 66px) rotate(24deg); }
+
+/* ---- a question ---- */
+
+.quizText {
+  position: absolute;
+  left: 64px;
+  top: 140px;
+  width: 490px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sceneRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.plate {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #fff8ec;
+  border: 4px solid #ffd66b;
+  box-shadow: 0 0 0 6px rgba(255, 214, 107, 0.25), 0 0 30px rgba(255, 214, 107, 0.55);
+  display: grid;
+  place-items: center;
+}
+.plate > svg { width: 64px; height: 64px; }
+.plate .snow { top: -8px; left: 10px; right: 10px; }
+.sceneWords {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.story {
+  font-family: var(--font-note);
+  font-size: 19px;
+  line-height: 1.45;
+  color: rgba(255, 248, 236, 0.9);
+}
+.headline {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 1.32;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.25), 0 0 26px rgba(255, 214, 107, 0.5);
+}
+.headline:focus { outline: none; }
+.hint {
+  margin: 0;
+  font-size: 18px;
+  color: rgba(255, 248, 236, 0.9);
+}
+
+.choices {
+  position: absolute;
+  left: 596px;
+  top: 140px;
+  width: 520px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 30px;
+}
+.wide { grid-column: span 2; }
+
+/* Each answer is a present: cream, a red ribbon across its top and a bow, a thin
+   gold edge and a soft shadow. */
+.card {
+  position: relative;
+  width: 100%;
+  min-height: 150px;
+  box-sizing: border-box;
+  padding: 38px 18px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff8ec;
+  color: var(--ink);
+  font-family: inherit;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(255, 214, 107, 0.9), 0 18px 30px -12px rgba(0, 0, 0, 0.55), 0 0 26px rgba(255, 214, 107, 0.2);
+  transition: transform 140ms var(--ease), background var(--d-color) var(--ease);
+}
+.card:active { transform: translateY(2px); }
+.picked {
+  background: #ffe9b0;
+  box-shadow: 0 0 0 2px rgba(255, 214, 107, 0.9), 0 18px 30px -12px rgba(0, 0, 0, 0.55), 0 0 0 7px #ffd66b,
+    0 0 34px rgba(255, 214, 107, 0.6);
+}
+.ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 12px;
+  background: #e8423f;
+  pointer-events: none;
+}
+.bow {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 56px;
+  height: 34px;
+  margin-left: -28px;
+  pointer-events: none;
+}
+.label {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.3;
+}
+.sub {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.back {
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid #ffd66b;
+  background: rgba(90, 48, 25, 0.6);
+  color: #fff8ec;
+  font-family: inherit;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+/* ---- the result ---- */
+
+.resultArt {
+  position: absolute;
+  left: 40px;
+  top: 116px;
+  width: 440px;
+  height: 560px;
+}
+.resultText {
+  position: absolute;
+  left: 504px;
+  top: 112px;
+  width: 614px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation-delay: 120ms;
+}
+.resultNote { margin: 0; font-size: 22px; }
+.typeName {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.2;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.25), 0 0 26px rgba(255, 214, 107, 0.5);
+}
+.chip {
+  align-self: flex-start;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: #ffd66b;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 21px;
+}
+.body {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.6;
+}
+.slab {
+  margin-top: 4px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background: #fff8ec;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 0 0 2px rgba(255, 214, 107, 0.9), 0 18px 30px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 214, 107, 0.25);
+}
+.thanks {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 20px;
+}
+.thanksBody { font-size: 17px; line-height: 1.55; }
+.care { font-size: 15px; line-height: 1.5; color: var(--note-pink); }
+.disclaimer { font-size: 13px; line-height: 1.5; color: var(--ink-muted); }
+.resultRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+.qrBox {
+  flex: none;
+  width: 78px;
+  height: 78px;
+  box-sizing: border-box;
+  padding: 5px;
+  border-radius: 10px;
+  background: #fff;
+}
+.qrBox svg { display: block; width: 100%; height: 100%; }
+.qrWords {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.qrTitle {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 17px;
+}
+.qrBody { font-size: 15px; color: rgba(255, 248, 236, 0.9); }
+
+.primary:focus-visible,
+.card:focus-visible,
+.back:focus-visible {
+  outline: 4px solid var(--riso-pink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  .snow i { transition: opacity 200ms; }
+  .snowGone i { transform: none; }
+}

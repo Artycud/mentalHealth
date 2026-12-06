@@ -9,6 +9,7 @@ import { requireBooth } from '@/lib/guard';
 import { getActiveFestival, getRewardOn } from '@/lib/settings';
 import { siteUrl } from '@/lib/site-url';
 
+import { ChristmasKiosk } from './ChristmasKiosk';
 import { Kiosk } from './Kiosk';
 import styles from './kiosk.module.css';
 
@@ -56,6 +57,13 @@ export default async function BoothKioskPage() {
     siteUrl('/'),
     getRewardOn(),
   ]);
+
+  // Christmas has its own kiosk: a staged room with its nine questions. Staff see
+  // today's count of plays (there are no flowers to run out of).
+  if (active === 'christmas') {
+    return <ChristmasKiosk event={event} given={wall.today} qrUrl={qrUrl} />;
+  }
+
   return (
     <Kiosk
       theme={theme}

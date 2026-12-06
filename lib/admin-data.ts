@@ -1,5 +1,6 @@
 import { admin, WIPE_WORD } from '../content/th/admin.ts';
 import { festivals, loykrathongFlowers, loykrathongQuiz, okayQuestion } from '../content/th/booth.ts';
+import { christmasQuiz, christmasTypes } from '../content/th/christmas.ts';
 import { questions, topicLabels } from '../content/th/questions.ts';
 
 import { db } from './db.ts';
@@ -128,8 +129,9 @@ function where(f: Filters, alias = ''): { sql: string; args: (string | number)[]
 // ---- labels ----
 
 const checkinById = new Map(questions.map((q) => [q.id, q]));
-/** The booth's questions as the admin shows them: the quiz, then the unscored honest one. */
-const boothQuestions = [...loykrathongQuiz, okayQuestion];
+/** The booth's questions as the admin shows them: Loy Krathong's quiz, its unscored
+    honest one, then Christmas's (ids xq1–xq9, so they never collide). */
+const boothQuestions = [...loykrathongQuiz, okayQuestion, ...christmasQuiz];
 const boothById = new Map<string, (typeof boothQuestions)[number]>(boothQuestions.map((q) => [q.id, q]));
 
 /** The question's Thai headline, or its id if it is no longer in the content. */
@@ -145,7 +147,12 @@ export function choiceLabel(questionId: string, choiceId: string): string {
 }
 
 const topicName = (t: string | null) => (t ? (topicLabels[t as Topic] ?? t) : '');
-const flowerName = (id: string | null) => (id ? (loykrathongFlowers.find((f) => f.id === id)?.name ?? id) : '');
+/** A booth result's Thai name: a Loy Krathong flower, or a kind of Christmas. */
+const flowerName = (id: string | null) =>
+  id
+    ? (loykrathongFlowers.find((f) => f.id === id)?.name ??
+      (Object.hasOwn(christmasTypes, id) ? christmasTypes[id as keyof typeof christmasTypes].name : id))
+    : '';
 export const festivalName = (id: string | null) => (id && Object.hasOwn(festivals, id) ? festivals[id as FestivalId].name : (id ?? ''));
 
 // ---- what the panel shows ----

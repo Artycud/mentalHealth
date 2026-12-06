@@ -1,0 +1,342 @@
+/* The Christmas booth's room: everything behind and around the words.
+
+   Drawn on the kiosk's 1180 × 820 stage (app/booth/kiosk/ChristmasKiosk), which is
+   scaled to fit the iPad, so sizes here are plain px. The floor and anything that
+   stands on it are anchored to the bottom, the window and the garland to the top,
+   so a taller screen (a 4:3 iPad) only shows more wall between them.
+
+   Snow falls here, against BRIEF's general "no snow animation" rule: the council
+   asked for it at Christmas (2026-12-07), for the TV-sized display as much as the
+   iPad. It stops for anyone who asks their device for less motion. */
+
+/* ---- motion ---- */
+
+@keyframes fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--dx), 900px, 0); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes push {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(18px, -22px); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+.twinkleLate { animation: twinkle 2.4s ease-in-out -1.2s infinite; }
+
+/* ---- the room ---- */
+
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 198px;
+  background:
+    radial-gradient(ellipse at 76% 30%, rgba(255, 200, 90, 0.45) 0%, transparent 45%),
+    linear-gradient(180deg, #6e1716 0%, #9a2527 26%, #7d1c1c 70%, #561110 100%);
+  transition: height 600ms var(--ease);
+}
+/* On a question the carpet is a slim strip under the back button and the footer. */
+.floorSlim { height: 102px; }
+
+.baseboard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 196px;
+  height: 12px;
+  background: linear-gradient(180deg, #fff8ec, #e6d6bd);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+  transition: bottom 600ms var(--ease);
+}
+.baseboardSlim { bottom: 100px; }
+
+/* The arched window onto a snowy gingerbread village, cropped by the screen's edge. */
+.window {
+  position: absolute;
+  left: 830px;
+  top: 70px;
+  width: 420px;
+  height: 500px;
+  transition: filter 700ms var(--ease);
+}
+/* Questions and the result: the camera has moved in, the window behind goes soft. */
+.windowSoft { filter: blur(5px); }
+
+.glass {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 380px;
+  height: 440px;
+  border-radius: 190px 190px 0 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #9fcdf0 0%, #d4ecfc 48%, #fff0d6 100%);
+  box-shadow: 0 0 0 18px #fff8ec, 0 0 0 21px #ffd66b, 0 26px 50px 12px rgba(0, 0, 0, 0.38);
+}
+.sun {
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 252, 235, 0.95) 0%, rgba(255, 252, 235, 0) 70%);
+}
+.village {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 420px;
+  height: 210px;
+}
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.32) 0%, transparent 26%, transparent 58%, rgba(255, 255, 255, 0.16) 66%, transparent 76%);
+}
+.barV,
+.barH {
+  position: absolute;
+  background: #fff8ec;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+}
+.barV { left: 185px; top: 0; bottom: 0; width: 10px; }
+.barH { left: 0; right: 0; top: 220px; height: 10px; }
+.sill {
+  position: absolute;
+  left: -6px;
+  top: 456px;
+  width: 432px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #fff8ec, #e6d6bd);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Daylight from the window across the room, and the dimming behind a question. */
+.shaft {
+  position: absolute;
+  left: 380px;
+  top: 130px;
+  width: 760px;
+  height: 690px;
+  background: linear-gradient(180deg, rgba(255, 250, 232, 0.3), rgba(255, 250, 232, 0) 85%);
+  clip-path: polygon(56% 0, 90% 0, 64% 100%, 8% 100%);
+  filter: blur(10px);
+  transition: opacity 700ms var(--ease);
+}
+.scrim {
+  position: absolute;
+  left: 620px;
+  top: 40px;
+  width: 560px;
+  height: 640px;
+  background: radial-gradient(ellipse at 50% 48%, rgba(10, 58, 30, 0.82) 0%, rgba(10, 58, 30, 0.6) 55%, rgba(10, 58, 30, 0) 82%);
+  transition: opacity 700ms var(--ease);
+}
+
+/* Soft lights low in the room, never over the garland. */
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(9px);
+  opacity: 0.6;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+/* The pine garland across the top, the stockings hang from it. */
+.garland {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1180px;
+  height: 80px;
+}
+.bow {
+  position: absolute;
+  top: 2px;
+  width: 30px;
+  height: 24px;
+}
+.bough {
+  position: absolute;
+  top: -46px;
+  width: 270px;
+  height: 180px;
+  filter: blur(4px);
+}
+.boughLeft { left: -80px; }
+.boughRight { right: -80px; transform: scaleX(-1); }
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+/* ---- the stockings: the nine questions ---- */
+
+.light {
+  position: absolute;
+  width: 9px;
+  height: 12px;
+  border-radius: 50% 50% 45% 45%;
+}
+
+.stocking {
+  position: absolute;
+  top: 16px;
+  width: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+}
+.stocking svg { display: block; }
+.string { width: 2px; background: #ffd66b; }
+.swing { animation: swing 1.5s ease-in-out infinite; filter: drop-shadow(0 0 12px #ffd66b); }
+.sway { animation: sway 3.4s ease-in-out infinite; }
+
+/* ---- falling snow ---- */
+
+.flake {
+  position: absolute;
+  top: -20px;
+  border-radius: 50%;
+  background: #fff;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.flakeNear { filter: blur(1.5px); }
+.flakeOutside { top: -12px; box-shadow: 0 0 2px rgba(120, 160, 200, 0.6); }
+
+/* ---- the tree (start screen) ---- */
+
+/* The tree's parts sit in the kiosk's tree box (440 × 580, its feet on the carpet). */
+.treeGlow {
+  position: absolute;
+  left: -20px;
+  bottom: 40px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 90, 0.42) 0%, rgba(255, 170, 60, 0.14) 40%, transparent 66%);
+  mix-blend-mode: screen;
+}
+.treeShadow {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  width: 440px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(40, 6, 6, 0.55) 0%, rgba(40, 6, 6, 0) 70%);
+}
+.tree {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 440px;
+  height: 580px;
+  transform-origin: 50% 100%;
+  animation: push 14s ease-in-out infinite alternate;
+}
+.tree svg { overflow: visible; }
+
+/* Snow on the tree: brushed, each tier's cap slides off its own way. */
+.cap {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 1200ms cubic-bezier(0.3, 0.7, 0.4, 1), opacity 1200ms;
+}
+.capGone1 { transform: translate(-40px, 70px) rotate(-22deg); opacity: 0; }
+.capGone2 { transform: translate(6px, 90px) rotate(10deg); opacity: 0; }
+.capGone3 { transform: translate(46px, 66px) rotate(24deg); opacity: 0; }
+
+/* ---- the result's wreath ---- */
+
+.rays {
+  position: absolute;
+  left: -60px;
+  top: -60px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 226, 140, 0.24) 0deg 7deg, transparent 7deg 20deg);
+  -webkit-mask-image: radial-gradient(circle, black 20%, transparent 66%);
+  mask-image: radial-gradient(circle, black 20%, transparent 66%);
+  animation: spin 90s linear infinite;
+}
+.wreath {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 440px;
+  height: 560px;
+}
+.emblem {
+  position: absolute;
+  left: 125px;
+  top: 125px;
+  width: 190px;
+  height: 190px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #fff8ec;
+  border: 4px solid #ffd66b;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 8px rgba(255, 214, 107, 0.28), 0 0 50px 12px rgba(255, 214, 107, 0.65);
+}
+.emblem > svg { width: 130px; height: 130px; }
+.gingerbread {
+  position: absolute;
+  left: 312px;
+  top: 360px;
+  width: 120px;
+  height: 160px;
+  animation: bob 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .twinkle,
+  .twinkleLate,
+  .bokeh,
+  .swing,
+  .sway,
+  .tree,
+  .rays,
+  .gingerbread {
+    animation: none;
+  }
+  /* Snow holds still, scattered where it would have been. */
+  .flake {
+    animation: none;
+    transform: translateY(var(--ry));
+  }
+}

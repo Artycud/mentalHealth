@@ -12,7 +12,9 @@
  * components/festival/), its small home icon, and this copy and result set. Paper,
  * text colours, typography, components, spacing and motion are identical across
  * every festival. A festival must never introduce a new font, or snow or heart
- * animations. Its colours are not here: they are CSS, so the theme is one file.
+ * animations (Christmas's kiosk is the one exception, asked for by the council:
+ * see BRIEF §"What a festival may change"). Its colours are not here: they are CSS,
+ * so the theme is one file.
  */
 
 import type { ChoiceMark, FestivalId, Tint } from '@/lib/types';
@@ -87,10 +89,9 @@ export const festivals: Record<FestivalId, FestivalTheme> = {
     id: 'christmas',
     name: 'คริสต์มาส',
     theme: 'การสร้างความหวังในชีวิต และการจัดการความรู้สึกเมื่อเกิดความผิดหวัง',
-    ready: false,
-    // TODO: awaiting council content. Booth activities are known from the
-    // project document (เขียนขอพรใส่ถุงเท้า, ตกแต่งต้นคริสต์มาส, พับกระดาษเป็น
-    // ต้นคริสต์มาส) but the quiz and its results are not written yet.
+    // Kiosk only: the quiz and results are in content/th/christmas.ts. No `ticket`,
+    // so the phone's /booth stays closed during this booth.
+    ready: true,
   },
   'cny-valentine': {
     id: 'cny-valentine',

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { festivals, flowerFromChoices, loykrathongQuiz, okayQuestion } from '../content/th/booth.ts';
+import { christmasResultFromChoices, isChristmasAnswer } from '../content/th/christmas.ts';
 import { questions } from '../content/th/questions.ts';
 
 import { db } from './db.ts';
@@ -123,8 +124,9 @@ function isKnownAnswer(session: SessionRow, questionId: string, choiceId: string
     const q = questions.find((x) => x.id === questionId);
     return !!q?.choices.some((c) => c.id === choiceId);
   }
-  // Booth: only Loy Krathong has a quiz yet. A session recorded under any other
-  // festival has nothing to answer.
+  // Booth: each festival with a quiz checks its own. A session recorded under a
+  // festival with no quiz has nothing to answer.
+  if (session.festival === 'christmas') return isChristmasAnswer(questionId, choiceId);
   if (session.festival !== 'loykrathong') return false;
   // The honest "โอเคไหม" question is stored like the quiz's own, but never scored
   // (flowerFromChoices sets it aside).
@@ -190,7 +192,9 @@ export async function completeSession(id: string): Promise<SessionResult> {
     return { mode: 'checkin', state: scored.state, primary: scored.primary, secondary: scored.secondary };
   }
 
-  const flower = flowerFromChoices(pairs);
+  // The booth result is the festival's own: a flower at Loy Krathong, a kind of
+  // Christmas at Christmas. Either way its id is stored as booth_result.
+  const flower = session.festival === 'christmas' ? christmasResultFromChoices(pairs) : flowerFromChoices(pairs);
   if (!flower) throw new ApiError(409, 'incomplete');
   await c.execute({
     sql: 'UPDATE session SET completed_at = ?, booth_result = ? WHERE id = ? AND completed_at IS NULL',

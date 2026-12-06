@@ -211,11 +211,23 @@ const checkinAnswers = ['d', 'b', 'c', 'b', 'b', 'b', 'd', 'c']; // the brief's 
 
 // ---- 7. Which festival is live ----
 {
-  await setActiveFestival('christmas');
-  eq('the admin can switch the live festival', await getActiveFestival(), 'christmas');
+  await setActiveFestival('cny-valentine');
+  eq('the admin can switch the live festival', await getActiveFestival(), 'cny-valentine');
   await rejects('a booth cannot start when that festival has no content yet', () => createSession({ mode: 'booth' }), 409, 'no_booth');
   const { id } = await createSession({ mode: 'checkin' });
-  eq('a check-in records the festival it ran under', (await one('SELECT festival FROM session WHERE id = ?', [id])).festival, 'christmas');
+  eq('a check-in records the festival it ran under', (await one('SELECT festival FROM session WHERE id = ?', [id])).festival, 'cny-valentine');
+
+  // Christmas has its own quiz: its answers are taken, Loy Krathong's are not, and
+  // the result is recomputed on the server from what was stored.
+  const { christmasQuiz, christmasResultFromChoices } = await import('../content/th/christmas.ts');
+  await setActiveFestival('christmas');
+  const xmas = await createSession({ mode: 'booth' });
+  await rejects('a Loy Krathong answer is refused at Christmas', () => saveAnswer(xmas.id, loykrathongQuiz[0].id, 'sad'), 400, 'unknown_answer');
+  const xpairs = christmasQuiz.map((q, i) => ({ questionId: q.id, choiceId: q.choices[i % q.choices.length].id }));
+  for (const p of xpairs.slice(0, 8)) await saveAnswer(xmas.id, p.questionId, p.choiceId);
+  await rejects('an unfinished Christmas run cannot complete', () => completeSession(xmas.id), 409, 'incomplete');
+  await saveAnswer(xmas.id, xpairs[8].questionId, xpairs[8].choiceId);
+  eq('a Christmas run completes with its kind of Christmas', (await completeSession(xmas.id)).flower, christmasResultFromChoices(xpairs).id);
   await setActiveFestival('none');
   await rejects('and with none live there is no booth either', () => createSession({ mode: 'booth' }), 409, 'no_booth');
   const { id: id2 } = await createSession({ mode: 'checkin' });

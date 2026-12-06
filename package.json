@@ -13,6 +13,7 @@
     "lint": "eslint",
     "test:dates": "node --experimental-strip-types --no-warnings scripts/test-thai-date.mjs",
     "check:booth": "node --experimental-strip-types --no-warnings scripts/check-booth-scoring.mjs",
+    "check:christmas": "node --experimental-strip-types --no-warnings scripts/check-christmas.mjs",
     "test:scoring": "node --experimental-strip-types --no-warnings scripts/test-scoring.mjs",
     "test:mbti": "node --experimental-strip-types --no-warnings scripts/test-mbti.mjs",
     "test:look": "node scripts/e2e-look.mjs",
