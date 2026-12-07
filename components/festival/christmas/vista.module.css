@@ -6,9 +6,9 @@
 .slot {
   position: relative;
   flex: 1 1 0;
-  min-height: 150px;
+  min-height: 140px;
   max-height: 290px;
-  margin-top: 26px;
+  margin-top: 18px;
 }
 .window {
   position: absolute;
@@ -60,7 +60,7 @@
   background: linear-gradient(90deg, #a56a40, #7a4a2a);
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
 }
-.mullion { left: 50%; top: 0; bottom: 0; width: 9px; margin-left: -4px; }
+.mullion { left: 50%; top: 0; bottom: 0; width: 5px; margin-left: -2px; }
 .transom { left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; background: linear-gradient(180deg, #a56a40, #7a4a2a); }
 
 .sill {
@@ -148,6 +148,8 @@
 @keyframes party { 0%, 100% { opacity: 1; r: 8px; } 50% { opacity: 0.4; r: 5px; } }
 @keyframes beam { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.22; } }
 @keyframes dance { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-8px) rotate(4deg); } }
+@keyframes charge { 0%, 12% { opacity: 0.12; } 30%, 88% { opacity: 1; } 100% { opacity: 0.12; } }
+@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes note { 0% { transform: translateY(12px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
 
 .puff { animation: puff 3.4s ease-out infinite; }
@@ -162,6 +164,8 @@
 .party { animation: party 1.2s ease-in-out infinite; }
 .beam { animation: beam 2.4s ease-in-out infinite; }
 .dance { animation: dance 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.charge { animation: charge 3s ease-in-out infinite; }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 1.1s linear infinite; }
 .note { animation: note 3.2s ease-out infinite; }
 .late { animation-delay: -0.5s; }
 
@@ -169,5 +173,5 @@
   .scene { transition: opacity 300ms; }
   .past,
   .future { transform: none; }
-  .puff, .twinkle, .walk, .pin, .wobble, .hop, .flag, .steam, .sleigh, .party, .beam, .dance, .note { animation: none; }
+  .puff, .twinkle, .walk, .pin, .wobble, .hop, .flag, .steam, .sleigh, .party, .beam, .dance, .note, .charge, .spin { animation: none; }
 }
