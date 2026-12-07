@@ -25,7 +25,8 @@
 .stage {
   position: absolute;
   top: 0;
-  width: 1180px;
+  left: 0;
+  width: 1180px; /* widened to fit the screen (ChristmasKiosk) */
   transform-origin: 0 0;
   overflow: hidden;
   isolation: isolate;
@@ -38,6 +39,15 @@
     repeating-linear-gradient(90deg, rgba(232, 66, 63, 0.2) 0 16px, transparent 16px 60px, rgba(255, 214, 107, 0.14) 60px 64px, transparent 64px 128px),
     repeating-linear-gradient(0deg, rgba(232, 66, 63, 0.2) 0 16px, transparent 16px 60px, rgba(255, 214, 107, 0.14) 60px 64px, transparent 64px 128px),
     linear-gradient(180deg, #1d7a44 0%, #16613a 100%);
+}
+
+/* The composed 1180-wide picture, centred on a wider stage. */
+.frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((100% - 1180px) / 2);
+  width: 1180px;
 }
 
 /* Things arrive: a short rise as each screen comes in. Transform only, so every
@@ -136,21 +146,6 @@
   font-size: 24px;
 }
 
-/* On the carpet beside the presents, pointing up at the tree: clear of the window. */
-.treeHint {
-  position: absolute;
-  left: 990px;
-  bottom: 84px;
-  width: 170px;
-  margin: 0;
-  font-family: var(--font-note);
-  font-size: 18px;
-  line-height: 1.35;
-  color: #fff8ec;
-  transform: rotate(-4deg);
-  text-shadow: 0 0 12px rgba(255, 214, 107, 0.7);
-  pointer-events: none;
-}
 .treeHost {
   position: absolute;
   left: 630px;

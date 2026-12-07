@@ -48,6 +48,26 @@
 
 /* ---- the room ---- */
 
+/* The composed 1180-wide picture, centred on a wider stage (a PC screen); the wall,
+   floor, garland and snow run edge to edge around it. */
+.frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc((100% - 1180px) / 2);
+  width: 1180px;
+}
+/* The garland carried out past the frame to both edges of a wide stage. */
+.garlandBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  height: 32px;
+  background: repeating-linear-gradient(90deg, #2bb673 0 1px, transparent 1px 7px) 0 8px / 100% 12px no-repeat, repeating-linear-gradient(90deg, #17703d 0 2px, #0f5a2e 2px 6px) 0 4px / 100% 24px no-repeat, #0a3f21;
+  border-radius: 16px;
+}
+
 .floor {
   position: absolute;
   left: 0;

@@ -17,6 +17,7 @@ import { KeepAwake } from '@/components/booth/KeepAwake';
 import { QrCode } from '@/components/booth/QrCode';
 import { TvControls } from '@/components/booth/TvControls';
 import { ChristmasIcon } from '@/components/festival/christmas/ChristmasIcon';
+import { Vista } from '@/components/festival/christmas/Vista';
 import { FallingSnow, ResultWreath, Room, Stockings, Tree, type Screen } from '@/components/festival/christmas/Scene';
 import { kiosk, qrInvite, tv } from '@/content/th/booth';
 import { christmasKiosk, christmasQuiz, christmasResultFromChoices, type ChristmasPick } from '@/content/th/christmas';
@@ -60,7 +61,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
   const [picked, setPicked] = useState<string | null>(null);
   const [remaining, setRemaining] = useState<number>(kiosk.resetSeconds);
   const [brushed, setBrushed] = useState<ReadonlySet<string>>(() => new Set());
-  const [fit, setFit] = useState<{ scale: number; height: number; left: number } | null>(null);
+  const [fit, setFit] = useState<{ scale: number; width: number; height: number } | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const advance = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const tracker = useRef<Tracker | null>(null);
@@ -76,7 +77,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
       const w = window.innerWidth;
       const h = window.innerHeight;
       const scale = Math.min(w / STAGE_W, h / STAGE_H);
-      setFit({ scale, height: h / scale, left: (w - STAGE_W * scale) / 2 });
+      setFit({ scale, width: w / scale, height: h / scale });
     };
     measure();
     window.addEventListener('resize', measure);
@@ -160,9 +161,6 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
         <div className={styles.treeHost} data-snow="tree">
           <Tree snowGone={brushed.has('tree')} />
         </div>
-        <p className={styles.treeHint} aria-hidden="true">
-          <Phrases text={christmasKiosk.treeHint} />
-        </p>
         <div className={`${styles.idle} ${styles.rise}`}>
           <p className={styles.brand}>{christmasKiosk.brand}</p>
           <h1 className={styles.title}>
@@ -245,7 +243,9 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
                 >
                   <span className={styles.ribbon} aria-hidden="true" />
                   <Bow />
-                  <span className={styles.label}>{choice.label}</span>
+                  <span className={styles.label}>
+                    <Phrases text={choice.label} />
+                  </span>
                   {choice.sub && <span className={styles.sub}>{choice.sub}</span>}
                   <SnowCap gone={brushed.has(key)} />
                 </button>
@@ -341,15 +341,18 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
         className={styles.stage}
         style={{
           height: fit ? fit.height : STAGE_H,
-          left: fit ? fit.left : 0,
+          width: fit ? fit.width : STAGE_W,
           transform: fit ? `scale(${fit.scale})` : undefined,
           visibility: fit ? 'visible' : 'hidden',
         }}
       >
         <Room screen={screen} />
         <FallingSnow />
-        <Stockings screen={screen} step={step} />
-        {content}
+        <div className={styles.frame}>
+          {stage.kind === 'quiz' && <Vista step={stage.step} />}
+          <Stockings screen={screen} step={step} />
+          {content}
+        </div>
         <FallingSnow near />
       </div>
     </main>

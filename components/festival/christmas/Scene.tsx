@@ -44,9 +44,9 @@ const ROOM_FLAKES = Array.from({ length: 16 }, () => flake(1180, [3, 7], [0.55, 
 const NEAR_FLAKES = Array.from({ length: 8 }, () => flake(1180, [8, 14], [0.7, 0.7], [6, 10]));
 const WINDOW_FLAKES = Array.from({ length: 40 }, () => flake(420, [2, 6], [0.7, 1], [6, 12]));
 
-const flakeStyle = (f: Flake) =>
+const flakeStyle = (f: Flake, width = 1180) =>
   ({
-    left: f.x,
+    left: `${(f.x / width) * 100}%`,
     width: f.size,
     height: f.size,
     opacity: f.opacity,
@@ -85,17 +85,18 @@ export function Room({ screen }: { screen: Screen }) {
       <span className={s.bokeh} style={{ left: -70, top: 690, width: 170, height: 170, background: 'rgba(255,214,107,0.9)' }} />
       <span
         className={s.bokeh}
-        style={{ left: 1110, top: 600, width: 140, height: 140, background: 'rgba(255,150,90,0.8)', animationDelay: '-4s' }}
+        style={{ right: -30, top: 600, width: 140, height: 140, background: 'rgba(255,150,90,0.8)', animationDelay: '-4s' }}
       />
       <div className={`${s.floor} ${slim ? s.floorSlim : ''}`} />
       <div className={`${s.baseboard} ${slim ? s.baseboardSlim : ''}`} />
 
+      <div className={s.frame}>
       <div className={`${s.window} ${idle ? '' : s.windowSoft}`}>
         <div className={s.glass}>
           <div className={s.sun} />
           <Village />
           {WINDOW_FLAKES.map((f, i) => (
-            <span key={i} className={`${s.flake} ${s.flakeOutside}`} style={flakeStyle(f)} />
+            <span key={i} className={`${s.flake} ${s.flakeOutside}`} style={flakeStyle(f, 420)} />
           ))}
           <div className={s.sheen} />
           <div className={s.barV} />
@@ -106,7 +107,10 @@ export function Room({ screen }: { screen: Screen }) {
 
       <div className={s.shaft} style={{ opacity: idle ? 1 : 0.45 }} />
       <div className={s.scrim} style={{ opacity: idle ? 0 : 1 }} />
+      </div>
 
+      <div className={s.garlandBar} />
+      <div className={s.frame}>
       <svg className={s.garland} viewBox="0 0 1180 80">
         <path d={GARLAND} fill="none" stroke="#0a3f21" strokeWidth="32" strokeLinecap="round" />
         <path d={GARLAND} fill="none" stroke="#17703d" strokeWidth="24" strokeDasharray="2 4" strokeLinecap="round" />
@@ -133,6 +137,7 @@ export function Room({ screen }: { screen: Screen }) {
           style={{ left: l.x, top: l.y, background: l.colour, boxShadow: `0 0 10px 3px ${l.colour}`, animationDelay: l.delay }}
         />
       ))}
+      </div>
       <Bough className={s.boughLeft} bauble="#E8423F" />
       <Bough className={s.boughRight} bauble="#FFD66B" />
       <div className={s.vignette} />
