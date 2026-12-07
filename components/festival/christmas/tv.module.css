@@ -1,0 +1,114 @@
+/* The Christmas TVs: /booth/display and /greeting. A 1600 × 900 stage (TvStage)
+   scaled to the screen; the room itself is Scene's. */
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #17663a;
+}
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff8ec;
+  font-family: var(--font-body);
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255, 226, 140, 0.26) 0%, transparent 52%),
+    radial-gradient(ellipse at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.28) 100%),
+    repeating-linear-gradient(90deg, rgba(232, 66, 63, 0.2) 0 16px, transparent 16px 60px, rgba(255, 214, 107, 0.14) 60px 64px, transparent 64px 128px),
+    repeating-linear-gradient(0deg, rgba(232, 66, 63, 0.2) 0 16px, transparent 16px 60px, rgba(255, 214, 107, 0.14) 60px 64px, transparent 64px 128px),
+    linear-gradient(180deg, #1d7a44 0%, #16613a 100%);
+}
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- the tree's ornaments ---- */
+
+@keyframes hang {
+  0%, 100% { transform: translate(-50%, 0) rotate(-4deg); }
+  50% { transform: translate(-50%, 0) rotate(4deg); }
+}
+@keyframes drop {
+  0% { transform: translate(-50%, -360px); opacity: 0; }
+  55% { opacity: 1; }
+  72% { transform: translate(-50%, 14px); }
+  86% { transform: translate(-50%, -6px); }
+  100% { transform: translate(-50%, 0); }
+}
+@keyframes ring {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+}
+
+.ornaments {
+  position: absolute;
+  inset: 0;
+}
+.ornament {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 9%, var(--c) 10% 100%);
+  box-shadow: inset -4px -5px 8px rgba(0, 0, 0, 0.22), 0 0 10px 1px color-mix(in srgb, var(--c) 55%, transparent);
+  transform: translate(-50%, 0);
+  transform-origin: 50% -6px;
+  animation: hang 4.2s ease-in-out infinite;
+}
+.ornament::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 12px;
+  height: 8px;
+  margin-left: -6px;
+  border-radius: 2px;
+  background: #ffd66b;
+}
+/* The newest one drops in, then pulses a ring, so the room can spot it. */
+.ornamentNew {
+  width: 42px;
+  height: 42px;
+  animation: drop 1.4s cubic-bezier(0.3, 0.7, 0.3, 1) both, hang 4.2s ease-in-out 1.4s infinite;
+  z-index: 2;
+}
+.ornamentNew::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid #fff8ec;
+  animation: ring 2.4s ease-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ornament,
+  .ornamentNew,
+  .ornamentNew::after { animation: none; }
+}
+
+/* ---- scenes that take turns (/greeting) ---- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 900ms ease, transform 1200ms ease;
+  pointer-events: none;
+}
+.scene[data-on] {
+  opacity: 1;
+  transform: none;
+}

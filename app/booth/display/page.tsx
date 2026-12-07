@@ -8,6 +8,7 @@ import { NewFlowerMoment } from '@/components/booth/NewFlowerMoment';
 import { QrCode } from '@/components/booth/QrCode';
 import { TvControls } from '@/components/booth/TvControls';
 import { TvRotate } from '@/components/booth/TvRotate';
+import { ChristmasDisplay } from './ChristmasDisplay';
 import { FestivalMoon, FestivalRiver, FestivalSky } from '@/components/festival/registry';
 import { tintInk } from '@/components/booth/flower-marks';
 import { WallFlower } from '@/components/booth/WallFlower';
@@ -74,11 +75,14 @@ export default async function BoothDisplayPage(props: PageProps<'/booth/display'
   const showDemo = demo === '1' && process.env.NODE_ENV !== 'production';
 
   const [wall, event, qrUrl, rewardOn] = await Promise.all([
-    showDemo ? demoWallData() : getWallData(active),
+    showDemo ? demoWallData(active) : getWallData(active),
     getEventText(active),
     siteUrl('/'),
     getRewardOn(),
   ]);
+  // The Christmas booth has its own TV: a tree that fills with ornaments.
+  if (active === 'christmas') return <ChristmasDisplay wall={wall} event={event} qrUrl={qrUrl} />;
+
   const max = Math.max(...wall.flowers.map((f) => f.count), 1);
 
   const empty = wall.recent.length === 0;

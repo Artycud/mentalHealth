@@ -1,4 +1,5 @@
 import { loykrathongFlowers, okayQuestion } from '../content/th/booth.ts';
+import { CHRISTMAS_TYPES, christmasTypes } from '../content/th/christmas.ts';
 
 import { db } from './db.ts';
 import type { Arrival } from './new-flowers.ts';
@@ -80,11 +81,24 @@ export function bangkokDayStartUtc(nowMs: number): number {
 }
 
 const RIVER_LENGTH = 11;
+/** The Christmas TV's tree holds this many ornaments, one for each of the latest players. */
+export const TREE_LENGTH = 29;
 
-const empty = (): WallData => ({
+/**
+ * What the wall counts. Loy Krathong counts flowers; Christmas counts its four kinds
+ * of Christmas (the booth_result ids). `tint` is the flower's ink: Christmas has no
+ * flowers, so it carries a placeholder the Christmas TV never reads.
+ */
+const kinds = (festival: FestivalId) =>
+  festival === 'christmas'
+    ? CHRISTMAS_TYPES.map((id) => ({ id: String(id), name: christmasTypes[id].name, tint: 0 as Tint }))
+    : loykrathongFlowers.map((f) => ({ id: f.id, name: f.name, tint: f.tint }));
+const riverLength = (festival: FestivalId) => (festival === 'christmas' ? TREE_LENGTH : RIVER_LENGTH);
+
+const empty = (festival: FestivalId): WallData => ({
   today: 0,
   total: 0,
-  flowers: loykrathongFlowers.map((f) => ({ id: f.id, name: f.name, tint: f.tint, count: 0 })),
+  flowers: kinds(festival).map((f) => ({ ...f, count: 0 })),
   recent: [],
   okay: null,
   sample: false,
@@ -95,7 +109,7 @@ const empty = (): WallData => ({
  * shows zeros and keeps drifting, which is better than a blank screen in a room.
  */
 export async function getWallData(festival: FestivalId, nowMs = Date.now()): Promise<WallData> {
-  const data = empty();
+  const data = empty(festival);
   try {
     const c = await db();
     const dayStart = new Date(bangkokDayStartUtc(nowMs)).toISOString();
@@ -120,10 +134,10 @@ export async function getWallData(festival: FestivalId, nowMs = Date.now()): Pro
     const recent = await c.execute({
       sql: `SELECT booth_result AS flower FROM session WHERE ${finished}
             ORDER BY completed_at DESC LIMIT ?`,
-      args: [festival, RIVER_LENGTH],
+      args: [festival, riverLength(festival)],
     });
     data.recent = recent.rows.flatMap((r) => {
-      const f = loykrathongFlowers.find((x) => x.id === r.flower);
+      const f = kinds(festival).find((x) => x.id === r.flower);
       return f ? [{ flowerId: f.id, name: f.name, tint: f.tint }] : [];
     });
 
@@ -157,17 +171,19 @@ export function okayShare(counts: { choice: string; n: number }[]): OkayShare | 
  * Invented numbers, for reviewing the design before there is any real data.
  * Only ever reached with `?demo=1`, and only outside production (see the TV page).
  */
-export function demoWallData(): WallData {
-  const counts = [31, 26, 22, 19, 14, 9];
+export function demoWallData(festival: FestivalId = 'loykrathong'): WallData {
+  const list = kinds(festival);
+  const counts = festival === 'christmas' ? [38, 27, 21, 14] : [31, 26, 22, 19, 14, 9];
+  const length = riverLength(festival);
   return {
     today: counts.reduce((a, b) => a + b, 0),
     total: 213,
-    flowers: loykrathongFlowers.map((f, i) => ({ id: f.id, name: f.name, tint: f.tint, count: counts[i] })),
-    recent: Array.from({ length: RIVER_LENGTH }, (_, i) => {
-      const f = loykrathongFlowers[i % loykrathongFlowers.length];
+    flowers: list.map((f, i) => ({ ...f, count: counts[i] })),
+    recent: Array.from({ length }, (_, i) => {
+      const f = list[(i * 7 + (i % 3)) % list.length];
       return { flowerId: f.id, name: f.name, tint: f.tint };
     }),
-    okay: { inTen: 4, answered: 96 },
+    okay: festival === 'christmas' ? null : { inTen: 4, answered: 96 },
     sample: true,
   };
 }

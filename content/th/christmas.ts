@@ -271,3 +271,37 @@ export const christmasKiosk = {
   /** The staff's line on the start screen: how many have played today. */
   given: (n: number) => `เล่นแล้ววันนี้ ${n} คน`,
 } as const;
+
+/** Copy for the Christmas booth's TV (/booth/display). Draft, for council review. */
+export const christmasTv = {
+  hook: {
+    lead: 'เล่น 9 ข้อ รับเลย',
+    headline: 'คริสต์มาสของฉัน เป็นแบบไหนนะ?',
+    amount: 'มีของขวัญรออยู่ปลายทาง',
+    extra: 'ที่บูธคริสต์มาส · ไม่มีถูกผิด',
+  },
+  /** Over the four kinds of Christmas, as bars. */
+  barsTitle: 'คริสต์มาสของเพื่อน ๆ วันนี้',
+  /** Beside the tree before anyone has played today. */
+  emptyTree: 'ต้นคริสต์มาสยังว่างอยู่ มาแขวนลูกแรกกันเลย',
+  /** Under the tree: each ornament is one finished booth, never a person. */
+  treeNote: 'ทุกลูกบนต้น คือหนึ่งคนที่เล่นจบแล้ว',
+} as const;
+
+/** Copy for /greeting at the Christmas booth: the entrance TV. */
+export const christmasGreeting = {
+  poster: {
+    by: 'จัดโดย คณะกรรมการสภานักเรียน 2569',
+    headline: ['คริสต์มาส', 'ของฉัน'],
+    sub: 'เทศกาลคริสต์มาส',
+    quote: '“ไม่ว่าปีนี้จะเป็นแบบไหน ก็ยังมีของขวัญรอคุณอยู่”',
+    time: (t: string) => `เวลา ${t}`,
+    place: (p: string) => `ณ ${p}`,
+  },
+  title: 'วันนี้ที่นี่มีอะไรบ้าง',
+  items: {
+    decorate: { name: 'ตกแต่งต้นคริสต์มาส', line: 'มาแขวนของตกแต่งด้วยกัน' },
+    smores: { name: 'สมอร์', line: "S'Mores" },
+    booth: { name: 'บูธคริสต์มาส', line: 'เล่น 9 ข้อ ตามหาของขวัญ' },
+  },
+} as const;

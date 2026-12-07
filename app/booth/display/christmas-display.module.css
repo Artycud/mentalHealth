@@ -1,0 +1,262 @@
+/* The Christmas TV, on TvStage's 1600 × 900 stage. --gx / --gy are how much wider /
+   taller the screen is than that (0 on 16:9); each column moves out by a share. */
+
+.phrase { display: inline-block; white-space: nowrap; }
+
+.head {
+  position: absolute;
+  top: 128px;
+  left: calc(70px + var(--gx, 0px) * 0.1);
+  right: calc(70px + var(--gx, 0px) * 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 500;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 24px;
+}
+.when { color: #ffd66b; }
+.dot { margin: 0 10px; opacity: 0.7; }
+
+@keyframes blink { 50% { opacity: 0.35; } }
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 14px;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: rgba(10, 58, 30, 0.6);
+  font-size: 18px;
+}
+.liveDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7ff0a4;
+  box-shadow: 0 0 10px #7ff0a4;
+  animation: blink 2s ease-in-out infinite;
+}
+:global(html[data-stale]) .live { opacity: 0.55; }
+:global(html[data-stale]) .liveDot { background: #aaa; box-shadow: none; animation: none; }
+
+/* ---- the tree: the count ---- */
+
+.treeHost {
+  position: absolute;
+  left: calc(60px + var(--gx, 0px) * 0.1);
+  bottom: 106px;
+  width: 440px;
+  height: 580px;
+}
+.treeNote {
+  position: absolute;
+  left: calc(40px + var(--gx, 0px) * 0.1);
+  bottom: 40px;
+  width: 480px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-note);
+  font-size: 22px;
+  color: #ffd66b;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ---- the hook: read in a glance ---- */
+
+.hook {
+  position: absolute;
+  left: calc(590px + var(--gx, 0px) * 0.45);
+  top: 164px;
+  width: 590px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lead {
+  margin: 0;
+  font-family: var(--font-note);
+  font-size: 28px;
+  color: #ffd66b;
+}
+.headline {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 54px;
+  line-height: 1.2;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.25), 0 0 26px rgba(255, 214, 107, 0.5);
+}
+.extra {
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-size: 22px;
+}
+.amount {
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: #e8423f;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 24px;
+  box-shadow: 0 4px 0 #8f1f1c, 0 0 0 3px #ffd66b, 0 0 26px 4px rgba(255, 214, 107, 0.45);
+}
+
+/* ---- what the room is choosing ---- */
+
+.panel {
+  position: absolute;
+  left: calc(590px + var(--gx, 0px) * 0.45);
+  top: 452px;
+  width: 590px;
+  height: 338px;
+  box-sizing: border-box;
+  padding: 18px 26px;
+  border-radius: 28px;
+  background: rgba(8, 50, 26, 0.62);
+  box-shadow: 0 0 0 3px rgba(255, 214, 107, 0.85), 0 18px 34px -10px rgba(0, 0, 0, 0.5);
+}
+.bars { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+.barsTitle {
+  margin: 0;
+  font-family: var(--font-note);
+  font-size: 22px;
+  color: #ffd66b;
+}
+.bar { display: flex; align-items: center; gap: 16px; flex: 1; min-height: 0; }
+.barIcon {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff8ec;
+  border: 3px solid #ffd66b;
+}
+.barIcon svg { width: 42px; height: 42px; }
+.barBody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.barName { font-family: var(--font-heading); font-weight: 500; font-size: 23px; line-height: 1.2; }
+.barTrack {
+  display: block;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.16);
+  overflow: hidden;
+}
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.barFill {
+  display: block;
+  height: 100%;
+  width: var(--w);
+  border-radius: 999px;
+  background: var(--c);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.16), 0 0 14px color-mix(in srgb, var(--c) 60%, transparent);
+  transform-origin: 0 50%;
+  animation: grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: width 900ms ease;
+}
+.barCount {
+  flex: none;
+  min-width: 56px;
+  text-align: right;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 36px;
+  color: #ffd66b;
+}
+
+.aware { display: flex; flex-direction: column; justify-content: center; gap: 14px; height: 100%; }
+.awareNote { margin: 0; font-family: var(--font-note); font-size: 24px; color: #ffd66b; }
+.awareText { margin: 0; font-family: var(--font-heading); font-weight: 500; font-size: 36px; line-height: 1.4; }
+.awareSource { margin: 0; font-size: 18px; color: rgba(255, 248, 236, 0.8); }
+
+/* ---- the count and the QR ---- */
+
+.count {
+  position: absolute;
+  left: calc(1240px + var(--gx, 0px) * 0.9);
+  top: 168px;
+  width: 300px;
+  text-align: center;
+}
+@keyframes pop { 0%, 90%, 100% { transform: scale(1); } 95% { transform: scale(1.06); } }
+.disc {
+  display: grid;
+  place-items: center;
+  width: 230px;
+  height: 230px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #fff8ec;
+  border: 6px solid #ffd66b;
+  box-shadow: 0 0 0 10px rgba(255, 214, 107, 0.28), 0 0 56px 14px rgba(255, 214, 107, 0.6);
+  animation: pop 10s ease-in-out infinite;
+}
+.countNum {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 110px;
+  line-height: 1;
+  color: #b3201f;
+}
+.countLabel {
+  margin: 16px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 28px;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.qrCard {
+  position: absolute;
+  left: calc(1240px + var(--gx, 0px) * 0.9);
+  top: 490px;
+  width: 300px;
+  height: 300px;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border-radius: 24px;
+  background: #fff8ec;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  box-shadow: 0 0 0 3px rgba(255, 214, 107, 0.9), 0 18px 30px -12px rgba(0, 0, 0, 0.5), 0 0 28px rgba(255, 214, 107, 0.25);
+}
+.qrTitle { font-family: var(--font-heading); font-weight: 500; font-size: 21px; line-height: 1.25; }
+.qrBox { width: 164px; height: 164px; box-sizing: border-box; padding: 6px; border-radius: 10px; background: #fff; flex: none; }
+.qrBox svg { display: block; width: 100%; height: 100%; }
+.qrBody { font-size: 18px; line-height: 1.35; color: var(--ink-soft); }
+
+.foot {
+  position: absolute;
+  left: calc(590px + var(--gx, 0px) * 0.45);
+  right: calc(70px + var(--gx, 0px) * 0.1);
+  bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 500;
+}
+.sample { color: #ffd66b; }
+
+@media (prefers-reduced-motion: reduce) {
+  .liveDot, .disc, .barFill { animation: none; }
+}

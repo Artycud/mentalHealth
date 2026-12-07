@@ -78,7 +78,8 @@ const lightsFor = (w: number) =>
 const STRING = [6, 20, 32, 20, 6, 20, 32, 20, 6];
 
 /** The wall's furniture: floor, window, light, garland, out-of-focus boughs. */
-export function Room({ screen, width = 1180 }: { screen: Screen; width?: number }) {
+/** `bare` leaves out the arched window and its daylight: the TV pages have their own things on the wall. */
+export function Room({ screen, width = 1180, bare = false }: { screen: Screen; width?: number; bare?: boolean }) {
   const idle = screen === 'idle';
   const garland = garlandPath(width);
   const lights = lightsFor(width);
@@ -95,6 +96,8 @@ export function Room({ screen, width = 1180 }: { screen: Screen; width?: number 
       <div className={`${s.baseboard} ${slim ? s.baseboardSlim : ''}`} />
 
       <div className={s.frame}>
+      {!bare && (
+      <>
       <div className={`${s.window} ${idle ? '' : s.windowSoft}`}>
         <div className={s.glass}>
           <div className={s.sun} />
@@ -111,6 +114,8 @@ export function Room({ screen, width = 1180 }: { screen: Screen; width?: number 
 
       <div className={s.shaft} style={{ opacity: idle ? 1 : 0.45 }} />
       <div className={s.scrim} style={{ opacity: idle ? 0 : 1 }} />
+      </>
+      )}
       </div>
 
       <div className={s.garlandBar} />
@@ -262,10 +267,11 @@ export function Stockings({ screen, step, width = 1180 }: { screen: Screen; step
 }
 
 /**
- * The tree on the start screen, in front of the window. `snowGone` once someone
+ * The tree on the start screen, in front of the window. `plain` is the same tree
+ * with no ornaments of its own, for the TV, which hangs one per player. `snowGone` once someone
  * has brushed it: each tier's snow slides off its own way, uncovering ornaments.
  */
-export function Tree({ snowGone }: { snowGone: boolean }) {
+export function Tree({ snowGone, plain = false }: { snowGone: boolean; plain?: boolean }) {
   const cap = (n: 1 | 2 | 3) => `${s.cap} ${snowGone ? s[`capGone${n}`] : ''}`;
   return (
     <>
@@ -295,7 +301,7 @@ export function Tree({ snowGone }: { snowGone: boolean }) {
             strokeDasharray="1 8"
             strokeLinecap="round"
           />
-          {BAUBLES.map(([x, y, r, fill, shine]) => (
+          {!plain && BAUBLES.map(([x, y, r, fill, shine]) => (
             <g key={`${x}-${y}`}>
               <circle cx={x} cy={y} r={r} fill={fill} />
               <circle cx={x - r * 0.3} cy={y - r * 0.3} r={r * 0.26} fill={shine} />
@@ -307,8 +313,8 @@ export function Tree({ snowGone }: { snowGone: boolean }) {
           <path d="M213 416 q9 8 18 0" fill="none" stroke="#FFF4E6" strokeWidth="2.5" strokeLinecap="round" />
           <circle cx="217" cy="410" r="2" fill="#FFF4E6" />
           <circle cx="227" cy="410" r="2" fill="#FFF4E6" />
-          <CandyCane x={186} y={360} />
-          <CandyCane x={262} y={252} />
+          {!plain && <CandyCane x={186} y={360} />}
+          {!plain && <CandyCane x={262} y={252} />}
           <g className={s.twinkle}>
             {GOLD_LIGHTS.map(([x, y]) => (
               <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="#FFE9A8" style={{ filter: 'drop-shadow(0 0 7px #FFD66B)' }} />

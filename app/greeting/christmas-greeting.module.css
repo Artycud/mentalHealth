@@ -1,0 +1,174 @@
+/* The Christmas entrance TV, on TvStage's 1600 × 900 stage. */
+
+.phrase { display: inline-block; white-space: nowrap; }
+
+/* ---- the poster ---- */
+
+.poster {
+  position: absolute;
+  left: calc(90px + var(--gx, 0px) * 0.1);
+  top: 150px;
+  width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.brand {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 26px;
+}
+.by { font-family: var(--font-body); font-size: 22px; color: #ffd66b; }
+.headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 128px;
+  line-height: 1.04;
+  color: #ffd66b;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.28), 0 0 44px rgba(255, 214, 107, 0.55);
+}
+.sub {
+  align-self: flex-start;
+  margin: 0;
+  padding: 6px 28px;
+  border-radius: 999px;
+  background: #e8423f;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 34px;
+  box-shadow: 0 5px 0 #8f1f1c, 0 0 0 4px #ffd66b, 0 0 30px 6px rgba(255, 214, 107, 0.45);
+}
+.quote { margin: 6px 0 0; font-family: var(--font-note); font-size: 32px; color: #fff8ec; }
+.when { margin-top: 8px; }
+.date { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 60px; line-height: 1.15; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.25); }
+.where { margin: 4px 0 0; font-size: 34px; font-weight: 500; color: #ffd66b; }
+.dot { margin: 0 16px; opacity: 0.7; }
+
+.bigTree {
+  position: absolute;
+  left: calc(1000px + var(--gx, 0px) * 0.8);
+  bottom: 96px;
+  width: 440px;
+  height: 580px;
+  transform: scale(1.12);
+  transform-origin: 50% 100%;
+}
+
+/* ---- what is on ---- */
+
+.offers { position: absolute; inset: 0; }
+.brandCentre {
+  position: absolute;
+  top: 128px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 24px;
+  color: #ffd66b;
+}
+.title {
+  position: absolute;
+  top: 184px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 76px;
+  line-height: 1.15;
+  text-shadow: 0 5px 0 rgba(0, 0, 0, 0.25), 0 0 40px rgba(255, 214, 107, 0.5);
+}
+.cards {
+  position: absolute;
+  left: calc(110px + var(--gx, 0px) * 0.5);
+  right: calc(110px + var(--gx, 0px) * 0.5);
+  top: 330px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px;
+}
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(-12px) rotate(0.6deg); } }
+.card {
+  position: relative;
+  box-sizing: border-box;
+  height: 430px;
+  padding: 56px 28px 24px;
+  border-radius: 20px;
+  background: #fff8ec;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  box-shadow: 0 0 0 3px rgba(255, 214, 107, 0.9), 0 24px 40px -14px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 214, 107, 0.22);
+  animation: bob 5.5s ease-in-out infinite;
+}
+.ribbon { position: absolute; left: 0; right: 0; top: 22px; height: 16px; background: #e8423f; }
+.bow { position: absolute; left: 50%; top: -12px; width: 84px; height: 51px; margin-left: -42px; }
+.art { flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; }
+.art svg { height: 100%; max-height: 210px; width: auto; max-width: 70%; }
+.art[data-art='booth'] svg { max-height: 190px; }
+.art[data-art='smores'] svg { max-width: 86%; max-height: 230px; }
+.name { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 46px; line-height: 1.15; }
+.line { margin: 0; font-size: 28px; color: var(--ink-soft); }
+
+/* ---- the QR code ---- */
+
+.qrScene { position: absolute; inset: 0; }
+.qrCard {
+  position: absolute;
+  left: calc(170px + var(--gx, 0px) * 0.3);
+  top: 190px;
+  width: 520px;
+  height: 560px;
+  box-sizing: border-box;
+  padding: 70px 40px 40px;
+  border-radius: 28px;
+  background: #fff8ec;
+  box-shadow: 0 0 0 4px rgba(255, 214, 107, 0.95), 0 28px 50px -16px rgba(0, 0, 0, 0.55), 0 0 56px rgba(255, 214, 107, 0.35);
+}
+.qrRibbon { position: absolute; left: 0; right: 0; top: 26px; height: 22px; background: #e8423f; }
+.qrBox { width: 100%; height: 100%; box-sizing: border-box; padding: 12px; border-radius: 14px; background: #fff; }
+.qrBox svg { display: block; width: 100%; height: 100%; }
+.qrText {
+  position: absolute;
+  left: calc(790px + var(--gx, 0px) * 0.6);
+  top: 210px;
+  width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.qrKicker { margin: 0; font-family: var(--font-note); font-size: 40px; color: #ffd66b; }
+.qrTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 84px;
+  line-height: 1.12;
+  color: #ffd66b;
+  text-shadow: 0 5px 0 rgba(0, 0, 0, 0.28), 0 0 40px rgba(255, 214, 107, 0.5);
+}
+.qrLine { margin: 0; font-size: 36px; line-height: 1.4; }
+.qrUrl { margin: 8px 0 0; font-family: var(--font-heading); font-weight: 600; font-size: 40px; letter-spacing: 0.01em; }
+.qrNote { margin: 0; font-family: var(--font-note); font-size: 28px; color: #ffd66b; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+}
