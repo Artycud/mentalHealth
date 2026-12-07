@@ -9,6 +9,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
@@ -17,7 +18,7 @@ import { KeepAwake } from '@/components/booth/KeepAwake';
 import { QrCode } from '@/components/booth/QrCode';
 import { TvControls } from '@/components/booth/TvControls';
 import { ChristmasIcon } from '@/components/festival/christmas/ChristmasIcon';
-import { Vista } from '@/components/festival/christmas/Vista';
+import { Vista, VistaTint } from '@/components/festival/christmas/Vista';
 import { FallingSnow, ResultWreath, Room, Stockings, Tree, type Screen } from '@/components/festival/christmas/Scene';
 import { kiosk, qrInvite, tv } from '@/content/th/booth';
 import { christmasKiosk, christmasQuiz, christmasResultFromChoices, type ChristmasPick } from '@/content/th/christmas';
@@ -206,7 +207,10 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
     };
     const odd = question.choices.length % 2 === 1;
     content = (
-      <Fragment key={question.id}>
+      <>
+        <div className={styles.quiz}>
+          <div className={styles.quizLeft}>
+            <Fragment key={question.id}>
         <div className={`${styles.quizText} ${styles.rise}`}>
           <div className={styles.sceneRow}>
             <span className={styles.plate} data-snow={`plate${stage.step}`}>
@@ -223,8 +227,12 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
           </h1>
           <p className={styles.hint}>{christmasKiosk.quizHint}</p>
         </div>
+            </Fragment>
+            {/* Kept across questions, so the view slides rather than blinks. */}
+            <Vista step={stage.step} />
+          </div>
 
-        <div className={styles.choices} role="group" aria-label={question.headline}>
+          <div key={question.id} className={styles.choices} role="group" aria-label={question.headline}>
           {question.choices.map((choice, i) => {
             const key = `c${stage.step}-${i}`;
             const last = odd && i === question.choices.length - 1;
@@ -252,6 +260,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
               </div>
             );
           })}
+          </div>
         </div>
 
         <div className={`${styles.foot} ${styles.footQuiz}`}>
@@ -271,7 +280,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
             บูธคริสต์มาส · {event.place} · {event.date}
           </span>
         </div>
-      </Fragment>
+      </>
     );
   } else {
     const result = christmasResultFromChoices(stage.picks)!;
@@ -342,15 +351,17 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
         style={{
           height: fit ? fit.height : STAGE_H,
           width: fit ? fit.width : STAGE_W,
+          '--gx': `${fit ? Math.max(0, Math.round(fit.width - STAGE_W)) : 0}px`,
+          '--gy': `${fit ? Math.max(0, Math.round(fit.height - STAGE_H)) : 0}px`,
           transform: fit ? `scale(${fit.scale})` : undefined,
           visibility: fit ? 'visible' : 'hidden',
-        }}
+        } as CSSProperties}
       >
-        <Room screen={screen} />
+        <Room screen={screen} width={fit ? Math.round(Math.max(fit.width, STAGE_W)) : STAGE_W} />
         <FallingSnow />
         <div className={styles.frame}>
-          {stage.kind === 'quiz' && <Vista step={stage.step} />}
-          <Stockings screen={screen} step={step} />
+          {stage.kind === 'quiz' && <VistaTint step={stage.step} />}
+          <Stockings screen={screen} step={step} width={fit ? Math.round(Math.max(fit.width, STAGE_W)) : STAGE_W} />
           {content}
         </div>
         <FallingSnow near />

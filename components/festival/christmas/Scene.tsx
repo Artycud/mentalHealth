@@ -14,7 +14,8 @@ import s from './scene.module.css';
 export type Screen = 'idle' | 'quiz' | 'result';
 
 /** Where the stockings hang: the garland's nine hooks. */
-export const hookX = (i: number) => 74 + i * 129;
+/** `width` is the stage's width: 1180 on an iPad Air, wider on a 16:9 screen. */
+export const hookX = (i: number, width = 1180) => 74 + (i * (width - 148)) / 8;
 
 /* A seeded random, so the server and the browser scatter the snow the same way. */
 let seed = 11;
@@ -57,27 +58,30 @@ const flakeStyle = (f: Flake, width = 1180) =>
   }) as CSSProperties;
 
 /** The garland's curve: hung at each hook (y 14), sagging to y 29 between. */
-function garlandPath() {
-  let d = `M -20 8 Q 25 26 ${hookX(0)} 14`;
-  for (let i = 0; i < 8; i += 1) d += ` Q ${(hookX(i) + hookX(i + 1)) / 2} 44 ${hookX(i + 1)} 14`;
-  return `${d} Q 1155 26 1200 8`;
+function garlandPath(w: number) {
+  let d = `M -20 8 Q 25 26 ${hookX(0, w)} 14`;
+  for (let i = 0; i < 8; i += 1) d += ` Q ${(hookX(i, w) + hookX(i + 1, w)) / 2} 44 ${hookX(i + 1, w)} 14`;
+  return `${d} Q ${w - 25} 26 ${w + 20} 8`;
 }
-const GARLAND = garlandPath();
-const garlandY = (x: number) => {
-  if (x < hookX(0) || x > hookX(8)) return 18;
-  const u = ((x - hookX(0)) % 129) / 129;
+const garlandY = (x: number, w: number) => {
+  if (x < hookX(0, w) || x > hookX(8, w)) return 18;
+  const step = (w - 148) / 8;
+  const u = ((x - hookX(0, w)) % step) / step;
   return Math.round(14 + 60 * u * (1 - u));
 };
 const LIGHT_COLOURS = ['#FFE9A8', '#FF8A7A', '#9EF0B8'];
-const LIGHTS = Array.from({ length: 16 }, (_, i) => {
-  const x = 34 + i * 74;
-  return { x, y: garlandY(x + 4) + 6, colour: LIGHT_COLOURS[i % 3], delay: `${(-i * 0.31).toFixed(2)}s` };
-});
+const lightsFor = (w: number) =>
+  Array.from({ length: Math.floor((w - 34) / 74) + 1 }, (_, i) => {
+    const x = 34 + i * 74;
+    return { x, y: garlandY(x + 4, w) + 6, colour: LIGHT_COLOURS[i % 3], delay: `${(-i * 0.31).toFixed(2)}s` };
+  });
 const STRING = [6, 20, 32, 20, 6, 20, 32, 20, 6];
 
 /** The wall's furniture: floor, window, light, garland, out-of-focus boughs. */
-export function Room({ screen }: { screen: Screen }) {
+export function Room({ screen, width = 1180 }: { screen: Screen; width?: number }) {
   const idle = screen === 'idle';
+  const garland = garlandPath(width);
+  const lights = lightsFor(width);
   // Only the start screen has things standing on the carpet; elsewhere it is a slim strip.
   const slim = !idle;
   return (
@@ -111,14 +115,14 @@ export function Room({ screen }: { screen: Screen }) {
 
       <div className={s.garlandBar} />
       <div className={s.frame}>
-      <svg className={s.garland} viewBox="0 0 1180 80">
-        <path d={GARLAND} fill="none" stroke="#0a3f21" strokeWidth="32" strokeLinecap="round" />
-        <path d={GARLAND} fill="none" stroke="#17703d" strokeWidth="24" strokeDasharray="2 4" strokeLinecap="round" />
-        <path d={GARLAND} fill="none" stroke="#2bb673" strokeWidth="12" strokeDasharray="1 7" strokeLinecap="round" />
-        <path d={GARLAND} fill="none" stroke="#FFD66B" strokeWidth="2.5" strokeDasharray="1 11" strokeLinecap="round" />
+      <svg className={s.garland} style={{ width }} viewBox={`0 0 ${width} 80`}>
+        <path d={garland} fill="none" stroke="#0a3f21" strokeWidth="32" strokeLinecap="round" />
+        <path d={garland} fill="none" stroke="#17703d" strokeWidth="24" strokeDasharray="2 4" strokeLinecap="round" />
+        <path d={garland} fill="none" stroke="#2bb673" strokeWidth="12" strokeDasharray="1 7" strokeLinecap="round" />
+        <path d={garland} fill="none" stroke="#FFD66B" strokeWidth="2.5" strokeDasharray="1 11" strokeLinecap="round" />
       </svg>
       {Array.from({ length: 9 }, (_, i) => (
-        <svg key={i} className={s.bow} style={{ left: hookX(i) - 15 }} viewBox="0 0 30 24">
+        <svg key={i} className={s.bow} style={{ left: hookX(i, width) - 15 }} viewBox="0 0 30 24">
           <path
             d="M15 11 C9 1 1 3 4 11 C6 17 11 15 15 11 Z M15 11 C21 1 29 3 26 11 C24 17 19 15 15 11 Z"
             fill="#E8423F"
@@ -130,7 +134,7 @@ export function Room({ screen }: { screen: Screen }) {
           <circle cx="15" cy="11" r="3.5" fill="#FFD66B" />
         </svg>
       ))}
-      {LIGHTS.map((l) => (
+      {lights.map((l) => (
         <span
           key={l.x}
           className={`${s.light} ${s.twinkle}`}
@@ -207,7 +211,7 @@ export function FallingSnow({ near = false }: { near?: boolean }) {
  * The nine stockings: answered ones hold a present, the current one swings and
  * glows, the rest wait as outlines. On the start and result screens all are full.
  */
-export function Stockings({ screen, step }: { screen: Screen; step: number }) {
+export function Stockings({ screen, step, width = 1180 }: { screen: Screen; step: number; width?: number }) {
   return (
     <div aria-hidden="true">
       {Array.from({ length: 9 }, (_, i) => {
@@ -222,7 +226,7 @@ export function Stockings({ screen, step }: { screen: Screen; step: number }) {
           <div
             key={i}
             className={`${s.stocking} ${now ? s.swing : quiz ? '' : s.sway}`}
-            style={{ left: hookX(i) - 20, animationDelay: `${(-i * 0.37).toFixed(2)}s` }}
+            style={{ left: hookX(i, width) - 20, animationDelay: `${(-i * 0.37).toFixed(2)}s` }}
           >
             <span className={s.string} style={{ height: STRING[i] }} />
             <svg width="40" height="66" viewBox="0 0 40 66">

@@ -41,13 +41,12 @@
     linear-gradient(180deg, #1d7a44 0%, #16613a 100%);
 }
 
-/* The composed 1180-wide picture, centred on a wider stage. */
+/* The whole stage. --gx / --gy are how much wider / taller than 1180 × 820 it is
+   (a 16:9 screen, a 4:3 iPad); each screen spreads by them instead of leaving bare
+   wall at the sides. */
 .frame {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc((100% - 1180px) / 2);
-  width: 1180px;
+  inset: 0;
 }
 
 /* Things arrive: a short rise as each screen comes in. Transform only, so every
@@ -86,8 +85,8 @@
 
 .idle {
   position: absolute;
-  left: 64px;
-  top: 116px;
+  left: calc(64px + var(--gx, 0px) * 0.3);
+  top: calc(116px + var(--gy, 0px) * 0.25);
   width: 600px;
   display: flex;
   flex-direction: column;
@@ -148,7 +147,7 @@
 
 .treeHost {
   position: absolute;
-  left: 630px;
+  left: calc(630px + var(--gx, 0px) * 0.75);
   bottom: 30px;
   width: 440px;
   height: 580px;
@@ -196,11 +195,25 @@
 
 /* ---- a question ---- */
 
-.quizText {
+.quiz {
   position: absolute;
-  left: 64px;
-  top: 140px;
-  width: 490px;
+  left: 0;
+  right: 0;
+  top: calc(142px + var(--gy, 0px) * 0.12);
+  bottom: calc(124px + var(--gy, 0px) * 0.04);
+  box-sizing: border-box;
+  padding: 0 5.5%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  column-gap: 5%;
+}
+/* The question on the left, the window in the wall under it. */
+.quizLeft {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.quizText {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -253,12 +266,10 @@
 }
 
 .choices {
-  position: absolute;
-  left: 596px;
-  top: 140px;
-  width: 520px;
+  min-width: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
   column-gap: 22px;
   row-gap: 30px;
 }
@@ -339,16 +350,16 @@
 
 .resultArt {
   position: absolute;
-  left: 40px;
-  top: 116px;
+  left: calc(40px + var(--gx, 0px) * 0.2);
+  top: calc(116px + var(--gy, 0px) * 0.2);
   width: 440px;
   height: 560px;
 }
 .resultText {
   position: absolute;
-  left: 504px;
-  top: 112px;
-  width: 614px;
+  left: calc(504px + var(--gx, 0px) * 0.45);
+  top: calc(112px + var(--gy, 0px) * 0.2);
+  width: calc(614px + var(--gx, 0px) * 0.5);
   display: flex;
   flex-direction: column;
   gap: 12px;

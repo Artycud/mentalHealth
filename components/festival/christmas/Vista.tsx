@@ -4,9 +4,8 @@ import s from './vista.module.css';
 
 /**
  * The view from the Christmas room's window, one for each question: the booth is a
- * walk through Christmas Eve, and the picture changes with every stop. It sits in
- * the free space under the answers (the cards end near y 470), as a wide window
- * with a sill, so it is never hidden behind them.
+ * walk through Christmas Eve, and the picture changes with every stop. It sits
+ * under the question's words, on the left, in the wall; the answers are on the right.
  *
  * Each scene has its own sky, one small thing that moves, and a tint the whole room
  * takes on. Moving to the next question slides the old view out and the new one in,
@@ -281,30 +280,63 @@ const SCENES: Scene[] = [
   },
 ];
 
-/** The wide window under the answers, plus the tint the room takes on. */
-export function Vista({ step }: { step: number }) {
+/** The soft colour the whole room takes on for this question. */
+export function VistaTint({ step }: { step: number }) {
   return (
     <div aria-hidden="true">
       {SCENES.map((sc, i) => (
-        <div key={i} className={s.tint} style={{ opacity: i === step ? 1 : 0, background: `radial-gradient(ellipse at 70% 80%, ${sc.tint}, transparent 70%)` }} />
+        <div
+          key={i}
+          className={s.tint}
+          style={{ opacity: i === step ? 1 : 0, background: `radial-gradient(ellipse at 26% 74%, ${sc.tint}, transparent 72%)` }}
+        />
       ))}
+    </div>
+  );
+}
+
+/**
+ * A window set into the wall under the question: casing, recessed pane, sill with
+ * candles, curtains on a rod. It fills the space its parent gives it.
+ */
+export function Vista({ step }: { step: number }) {
+  return (
+    <div className={s.slot} aria-hidden="true">
       <div className={s.window}>
-        <div className={s.glass}>
-          {SCENES.map((sc, i) => (
-            <div
-              key={i}
-              className={`${s.scene} ${i === step ? s.current : i < step ? s.past : s.future}`}
-              style={{ background: `linear-gradient(180deg, ${sc.sky[0]}, ${sc.sky[1]})` }}
-            >
-              <svg viewBox="0 0 560 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
-                {sc.art}
-              </svg>
-            </div>
-          ))}
-          <div className={s.sheen} />
-          <div className={s.mullion} />
+        <div className={s.curtain + ' ' + s.curtainL} />
+        <div className={s.curtain + ' ' + s.curtainR} />
+        <div className={s.rod} />
+        <div className={s.casing}>
+          <div className={s.glass}>
+            {SCENES.map((sc, i) => (
+              <div
+                key={i}
+                className={`${s.scene} ${i === step ? s.current : i < step ? s.past : s.future}`}
+                style={{ background: `linear-gradient(180deg, ${sc.sky[0]}, ${sc.sky[1]})` }}
+              >
+                <svg viewBox="0 0 560 200" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+                  {sc.art}
+                </svg>
+              </div>
+            ))}
+            <div className={s.sheen} />
+            <div className={s.mullion} />
+            <div className={s.recess} />
+          </div>
         </div>
         <div className={s.sill} />
+        <svg className={s.things} viewBox="0 0 150 40">
+          <rect x="14" y="14" width="12" height="26" rx="2" fill="#FFF8EC" />
+          <ellipse cx="20" cy="9" rx="4" ry="7" fill="#FFD66B" className={s.twinkle} style={{ filter: 'drop-shadow(0 0 5px #FFC94A)' }} />
+          <rect x="34" y="22" width="10" height="18" rx="2" fill="#E8423F" />
+          <ellipse cx="39" cy="17" rx="3.5" ry="6" fill="#FFD66B" className={s.twinkle} style={{ filter: 'drop-shadow(0 0 5px #FFC94A)', animationDelay: '-1s' }} />
+          <circle cx="68" cy="30" r="10" fill="#E8423F" />
+          <rect x="65" y="17" width="6" height="4" fill="#FFD66B" />
+          <circle cx="65" cy="27" r="3" fill="#fff" opacity="0.6" />
+          <path d="M92 40 L102 14 L112 40 Z M96 30 L108 30" fill="#1c7a45" />
+          <path d="M96 40 L102 24 L108 40 Z" fill="#27ad62" />
+          <circle cx="102" cy="12" r="3.5" fill="#FFD66B" />
+        </svg>
       </div>
     </div>
   );

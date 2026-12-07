@@ -48,14 +48,12 @@
 
 /* ---- the room ---- */
 
-/* The composed 1180-wide picture, centred on a wider stage (a PC screen); the wall,
-   floor, garland and snow run edge to edge around it. */
+/* The whole stage. It is 1180 wide at least; a 16:9 screen makes it wider (--gx is
+   the extra width) and a 4:3 iPad taller (--gy), and what stands in the room moves
+   out by a share of that, so the picture spreads instead of leaving the sides bare. */
 .frame {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc((100% - 1180px) / 2);
-  width: 1180px;
+  inset: 0;
 }
 /* The garland carried out past the frame to both edges of a wide stage. */
 .garlandBar {
@@ -97,8 +95,8 @@
 /* The arched window onto a snowy gingerbread village, cropped by the screen's edge. */
 .window {
   position: absolute;
-  left: 830px;
-  top: 70px;
+  left: calc(830px + var(--gx, 0px) * 0.85);
+  top: calc(70px + var(--gy, 0px) * 0.2);
   width: 420px;
   height: 500px;
   transition: filter 700ms var(--ease);
@@ -160,8 +158,8 @@
 /* Daylight from the window across the room, and the dimming behind a question. */
 .shaft {
   position: absolute;
-  left: 380px;
-  top: 130px;
+  left: calc(380px + var(--gx, 0px) * 0.6);
+  top: calc(130px + var(--gy, 0px) * 0.2);
   width: 760px;
   height: 690px;
   background: linear-gradient(180deg, rgba(255, 250, 232, 0.3), rgba(255, 250, 232, 0) 85%);
@@ -171,10 +169,10 @@
 }
 .scrim {
   position: absolute;
-  left: 620px;
+  left: calc(560px + var(--gx, 0px) * 0.4);
   top: 40px;
-  width: 560px;
-  height: 640px;
+  width: calc(620px + var(--gx, 0px) * 0.6);
+  height: calc(640px + var(--gy, 0px));
   background: radial-gradient(ellipse at 50% 48%, rgba(10, 58, 30, 0.82) 0%, rgba(10, 58, 30, 0.6) 55%, rgba(10, 58, 30, 0) 82%);
   transition: opacity 700ms var(--ease);
 }
@@ -193,7 +191,6 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 1180px;
   height: 80px;
 }
 .bow {
