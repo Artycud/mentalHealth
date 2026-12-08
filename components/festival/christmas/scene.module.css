@@ -55,6 +55,17 @@
   position: absolute;
   inset: 0;
 }
+/* On the kiosk's phone stage the garland and its stockings are drawn smaller, so
+   nine still fit side by side. */
+:global([data-phone]) .hung {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 166.667%;
+  height: 166.667%;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+}
 /* The garland carried out past the frame to both edges of a wide stage. */
 .garlandBar {
   position: absolute;

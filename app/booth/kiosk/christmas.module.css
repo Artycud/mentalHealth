@@ -453,6 +453,105 @@
   outline-offset: 3px;
 }
 
+/* ---- a phone held upright: the same room, everything stacked ---- */
+
+.result { display: contents; }
+
+.stage[data-phone] .brand { font-size: 15px; }
+.stage[data-phone] .note { font-size: 16px; }
+
+.stage[data-phone] .idle {
+  left: 24px;
+  right: 24px;
+  top: 84px;
+  width: auto;
+  gap: 12px;
+  text-align: center;
+  align-items: center;
+}
+.stage[data-phone] .title { font-size: 36px; }
+.stage[data-phone] .intro { font-size: 16px; }
+.stage[data-phone] .startRow { flex-direction: column; gap: 14px; }
+.stage[data-phone] .meta { font-size: 15px; }
+.stage[data-phone] .treeHost {
+  left: -10px; /* (420 - 440) / 2 */
+  bottom: 44px;
+  transform: scale(var(--tree));
+  transform-origin: 50% 100%;
+}
+
+.stage[data-phone] .foot {
+  left: 20px;
+  right: 20px;
+  bottom: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 13px;
+  text-align: center;
+}
+.stage[data-phone] .footQuiz { justify-content: space-between; flex-wrap: nowrap; text-align: right; }
+.stage[data-phone] .back { flex: none; font-size: 16px; }
+
+.stage[data-phone] .quiz {
+  top: 80px;
+  bottom: 72px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+/* The window takes whatever height is left over, and goes first when there is none. */
+.stage[data-phone] .quizLeft { flex: 1 0 auto; }
+.stage[data-phone] .quizText { gap: 8px; }
+.stage[data-phone] .sceneRow { gap: 14px; }
+.stage[data-phone] .plate { width: 64px; height: 64px; }
+.stage[data-phone] .plate > svg { width: 42px; height: 42px; }
+.stage[data-phone] .story { font-size: 15px; }
+.stage[data-phone] .headline { max-width: none; font-size: 25px; }
+.stage[data-phone] .hint { font-size: 14px; }
+.stage[data-phone] .quizLeft > [aria-hidden] { min-height: 80px; max-height: 290px; margin-top: 16px; }
+.stage[data-phone] .choices { flex: none; column-gap: 14px; row-gap: 16px; padding: 6px 2px 4px; }
+.stage[data-phone] .card { height: 100%; min-height: 92px; padding: 32px 10px 12px; }
+.stage[data-phone] .label { font-size: 18px; }
+.stage[data-phone] .sub { font-size: 13px; }
+
+.stage[data-phone] .result {
+  position: absolute;
+  top: 74px;
+  bottom: 48px;
+  left: 0;
+  right: 0;
+  padding: 0 20px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+.stage[data-phone] .resultArt {
+  position: relative;
+  left: 0;
+  top: 0;
+  flex: none;
+  height: 440px;
+  zoom: 0.45;
+}
+.stage[data-phone] .resultText {
+  position: static;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.stage[data-phone] .resultNote { font-size: 16px; }
+.stage[data-phone] .typeName { font-size: 34px; }
+.stage[data-phone] .chip { align-self: center; font-size: 18px; }
+.stage[data-phone] .body { font-size: 17px; }
+.stage[data-phone] .resultRow { flex-direction: column; text-align: left; }
+
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none; }
   .snow i { transition: opacity 200ms; }

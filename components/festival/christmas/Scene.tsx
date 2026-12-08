@@ -119,7 +119,7 @@ export function Room({ screen, width = 1180, bare = false }: { screen: Screen; w
       </div>
 
       <div className={s.garlandBar} />
-      <div className={s.frame}>
+      <div className={`${s.frame} ${s.hung}`}>
       <svg className={s.garland} style={{ width }} viewBox={`0 0 ${width} 80`}>
         <path d={garland} fill="none" stroke="#0a3f21" strokeWidth="32" strokeLinecap="round" />
         <path d={garland} fill="none" stroke="#17703d" strokeWidth="24" strokeDasharray="2 4" strokeLinecap="round" />
@@ -218,7 +218,7 @@ export function FallingSnow({ near = false }: { near?: boolean }) {
  */
 export function Stockings({ screen, step, width = 1180 }: { screen: Screen; step: number; width?: number }) {
   return (
-    <div aria-hidden="true">
+    <div className={s.hung} aria-hidden="true">
       {Array.from({ length: 9 }, (_, i) => {
         const quiz = screen === 'quiz';
         const now = quiz && i === step;

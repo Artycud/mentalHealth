@@ -36,6 +36,10 @@ type Stage =
 /** The stage the room is drawn on: an iPad Air in landscape. */
 const STAGE_W = 1180;
 const STAGE_H = 820;
+/** The stage's width on a screen taller than it is wide: a phone held upright. */
+const PHONE_W = 420;
+/** The garland and stockings are drawn this much smaller there (scene.module.css). */
+const PHONE_HUNG = 0.6;
 /** How long a chosen present stays lit before the next question. */
 const PICK_MS = 450;
 /** A finger that moves further than this is brushing snow, not tapping. */
@@ -62,7 +66,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
   const [picked, setPicked] = useState<string | null>(null);
   const [remaining, setRemaining] = useState<number>(kiosk.resetSeconds);
   const [brushed, setBrushed] = useState<ReadonlySet<string>>(() => new Set());
-  const [fit, setFit] = useState<{ scale: number; width: number; height: number } | null>(null);
+  const [fit, setFit] = useState<{ scale: number; width: number; height: number; phone: boolean } | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const advance = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const tracker = useRef<Tracker | null>(null);
@@ -77,8 +81,9 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
     const measure = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const scale = Math.min(w / STAGE_W, h / STAGE_H);
-      setFit({ scale, width: w / scale, height: h / scale });
+      const phone = h > w;
+      const scale = phone ? w / PHONE_W : Math.min(w / STAGE_W, h / STAGE_H);
+      setFit({ scale, width: w / scale, height: h / scale, phone });
     };
     measure();
     window.addEventListener('resize', measure);
@@ -145,6 +150,8 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
   const wasBrush = () => pointer.current?.moved === true;
 
   const screen: Screen = stage.kind;
+  const phone = fit?.phone ?? false;
+  const hungWidth = phone ? PHONE_W / PHONE_HUNG : fit ? Math.round(Math.max(fit.width, STAGE_W)) : STAGE_W;
 
   const start = () => {
     if (wasBrush()) return;
@@ -286,6 +293,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
     const result = christmasResultFromChoices(stage.picks)!;
     content = (
       <>
+        <div className={styles.result}>
         <div className={`${styles.resultArt} ${styles.rise}`}>
           <ResultWreath>
             <ChristmasIcon name={result.id} />
@@ -318,6 +326,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
             </span>
           </div>
         </div>
+        </div>
         <div className={styles.foot}>
           <span>
             บูธคริสต์มาส · {event.place}
@@ -348,8 +357,11 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
       {stage.kind === 'idle' && <TvControls label={tv.fullscreen} touch />}
       <div
         className={styles.stage}
+        data-phone={phone || undefined}
         style={{
           height: fit ? fit.height : STAGE_H,
+          // The start screen's tree takes what height the words leave.
+          '--tree': fit ? Math.min(0.62, Math.max(0.26, (fit.height - 590) / 540)) : 0.5,
           width: fit ? fit.width : STAGE_W,
           '--gx': `${fit ? Math.max(0, Math.round(fit.width - STAGE_W)) : 0}px`,
           '--gy': `${fit ? Math.max(0, Math.round(fit.height - STAGE_H)) : 0}px`,
@@ -357,11 +369,11 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
           visibility: fit ? 'visible' : 'hidden',
         } as CSSProperties}
       >
-        <Room screen={screen} width={fit ? Math.round(Math.max(fit.width, STAGE_W)) : STAGE_W} />
+        <Room screen={screen} width={hungWidth} bare={phone} />
         <FallingSnow />
         <div className={styles.frame}>
           {stage.kind === 'quiz' && <VistaTint step={stage.step} />}
-          <Stockings screen={screen} step={step} width={fit ? Math.round(Math.max(fit.width, STAGE_W)) : STAGE_W} />
+          <Stockings screen={screen} step={step} width={hungWidth} />
           {content}
         </div>
         <FallingSnow near />
