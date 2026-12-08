@@ -106,10 +106,6 @@ export function ChristmasDisplay({ wall, event, qrUrl }: { wall: WallData; event
           <h1 className={styles.headline}>
             <Phrases text={h.headline} />
           </h1>
-          <p className={styles.extra}>
-            <span className={styles.amount}>{h.amount}</span>
-            {h.extra}
-          </p>
         </section>
 
         <div className={styles.panel}>
