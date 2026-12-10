@@ -256,7 +256,7 @@ const checkinAnswers = ['d', 'b', 'c', 'b', 'b', 'b', 'd', 'c']; // the brief's 
   await setEvent({ festival: 'loykrathong', start: '2026-11-19', end: '2026-11-24', time: '11.00–13.00 น.', place: 'ห้องประชุม' });
   eq('an override changes the date', (await getEventText('loykrathong')).date, '19–24 พ.ย. 2569');
   eq('the time and the place too', [(await getEventText('loykrathong')).time, (await getEventText('loykrathong')).place], ['11.00–13.00 น.', 'ห้องประชุม']);
-  eq('other festivals are untouched', (await getEventText('christmas')).date, '8–9 ธ.ค. 2569');
+  eq('other festivals are untouched', (await getEventText('christmas')).date, '11–17 ธ.ค. 2569');
   await c.execute("UPDATE event SET start_date = '2026-13-45', place_text = '   ' WHERE festival = 'loykrathong'");
   const bad = await getEvent('loykrathong');
   eq('a bad stored date falls back to the default for that field', bad.start, DEFAULT_EVENTS.loykrathong.start);
