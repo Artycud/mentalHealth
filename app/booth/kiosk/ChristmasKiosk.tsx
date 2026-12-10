@@ -31,6 +31,7 @@ import styles from './christmas.module.css';
 type Stage =
   | { kind: 'idle' }
   | { kind: 'quiz'; step: number; picks: ChristmasPick[] }
+  | { kind: 'reveal'; picks: ChristmasPick[] }
   | { kind: 'result'; picks: ChristmasPick[] };
 
 /** The stage the room is drawn on: an iPad Air in landscape. */
@@ -108,9 +109,10 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
     setTimeout(() => void refreshCount(), 1200);
   }, [refreshCount]);
 
-  // Auto-reset the result for the next student, if staff have not already.
+  // Auto-reset a finished round for the next student, if staff have not already.
+  const done = stage.kind === 'reveal' || stage.kind === 'result';
   useEffect(() => {
-    if (stage.kind !== 'result') return;
+    if (!done) return;
     const tick = setInterval(() => {
       setRemaining((r) => {
         if (r <= 1) {
@@ -122,7 +124,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
       });
     }, 1000);
     return () => clearInterval(tick);
-  }, [stage.kind, reset]);
+  }, [done, reset]);
 
   // Focus follows the question, so a keyboard or screen reader keeps up.
   const step = stage.kind === 'quiz' ? stage.step : -1;
@@ -149,7 +151,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
   /** A swipe that ends on a button is brushing, never a choice. */
   const wasBrush = () => pointer.current?.moved === true;
 
-  const screen: Screen = stage.kind;
+  const screen: Screen = stage.kind === 'reveal' ? 'result' : stage.kind;
   const phone = fit?.phone ?? false;
   const hungWidth = phone ? PHONE_W / PHONE_HUNG : fit ? Math.round(Math.max(fit.width, STAGE_W)) : STAGE_W;
 
@@ -206,7 +208,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
         if (stage.step === STEPS - 1) {
           tracker.current?.complete();
           setRemaining(kiosk.resetSeconds);
-          setStage({ kind: 'result', picks });
+          setStage({ kind: 'reveal', picks });
         } else {
           setStage({ kind: 'quiz', step: stage.step + 1, picks });
         }
@@ -289,6 +291,28 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
         </div>
       </>
     );
+  } else if (stage.kind === 'reveal') {
+    content = (
+      <div className={`${styles.reveal} ${styles.rise}`}>
+        <h1 className={styles.revealText}>
+          <Phrases text={christmasKiosk.reveal} />
+        </h1>
+        <span className={styles.snowy} data-snow="reveal">
+          <button
+            type="button"
+            className={styles.primary}
+            onClick={() => {
+              if (wasBrush()) return;
+              setRemaining(kiosk.resetSeconds);
+              setStage({ kind: 'result', picks: stage.picks });
+            }}
+          >
+            {christmasKiosk.revealButton}
+          </button>
+          <SnowCap gone={brushed.has('reveal')} />
+        </span>
+      </div>
+    );
   } else {
     const result = christmasResultFromChoices(stage.picks)!;
     content = (
@@ -296,12 +320,14 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
         <div className={styles.result}>
         <div className={`${styles.resultArt} ${styles.rise}`}>
           <ResultWreath>
-            <ChristmasIcon name={result.id} />
+            <ChristmasIcon name={result.icon} />
           </ResultWreath>
         </div>
         <div className={`${styles.resultText} ${styles.rise}`}>
           <p className={`${styles.note} ${styles.resultNote}`}>{christmasKiosk.resultNote}</p>
-          <h1 className={styles.typeName}>{result.name}</h1>
+          <h1 className={styles.typeName}>
+            <Phrases text={result.name} />
+          </h1>
           <span className={styles.chip}>{result.word}</span>
           <p className={styles.body}>{result.body}</p>
           <div className={styles.slab}>
@@ -347,7 +373,7 @@ export function ChristmasKiosk({ event, given, qrUrl }: { event: EventText; give
         onPointerDown(e);
         // Any touch on the result restarts its countdown: a student still reading
         // is never cut off.
-        if (stage.kind === 'result') setRemaining(kiosk.resetSeconds);
+        if (done) setRemaining(kiosk.resetSeconds);
       }}
       onPointerMove={onPointerMove}
     >

@@ -16,7 +16,6 @@ const G = '#00A95C';
 const B = '#0078BF';
 const P = '#FF48B0';
 const C = '#FCF1E6';
-const T = '#D9A066';
 
 const line = { fill: 'none', stroke: N, strokeWidth: 2.5 } as const;
 
@@ -33,26 +32,33 @@ const icons: Record<ChristmasIconName, ReactNode> = {
       <path d="M21 32 Q24 27 29 25.5" fill="none" stroke={C} strokeWidth="2.5" strokeLinecap="round" />
     </>
   ),
-  battery: (
+  lights: (
     <>
+      <path d="M4 14 Q18 30 32 20 T60 14" {...line} strokeLinecap="round" />
       <g transform="translate(2 2)">
-        <rect x="9" y="21" width="24" height="22" rx="2" fill={G} />
+        <ellipse cx="15" cy="34" rx="7" ry="10" fill={R} />
+        <ellipse cx="32" cy="36" rx="7" ry="10" fill={S} />
+        <ellipse cx="49" cy="31" rx="7" ry="10" fill={G} />
       </g>
-      <rect x="6" y="18" width="46" height="28" rx="6" {...line} />
-      <rect x="52" y="26" width="6" height="12" rx="2" fill={N} />
-      <path d="M40 22 L34 33 H41 L37 42" fill="none" stroke={R} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="15" cy="34" rx="7" ry="10" {...line} />
+      <ellipse cx="32" cy="36" rx="7" ry="10" {...line} />
+      <ellipse cx="49" cy="31" rx="7" ry="10" {...line} />
+      <path d="M15 21 V24 M32 21 V26 M49 18 V21" stroke={N} strokeWidth="5" />
+      <path d="M32 52 V58 M22 50 L18 55 M42 50 L46 55" stroke={S} strokeWidth="2.5" strokeLinecap="round" />
     </>
   ),
-  laptop: (
+  wrap: (
     <>
       <g transform="translate(2 2)">
-        <rect x="12" y="14" width="40" height="27" rx="3" fill={B} />
-        <path d="M6 45 H58 L54 51 H10 Z" fill={S} />
+        <rect x="10" y="26" width="32" height="28" fill={B} />
+        <rect x="23" y="26" width="6" height="28" fill={S} />
+        <circle cx="51" cy="46" r="8" fill={R} />
       </g>
-      <rect x="12" y="14" width="40" height="27" rx="3" {...line} />
-      <path d="M6 45 H58 L54 51 H10 Z" {...line} strokeLinejoin="round" />
-      <path d="M17 20 H24 M28 20 H35 M39 20 H46" stroke={C} strokeWidth="3" strokeLinecap="round" />
-      <circle cx="32" cy="31" r="5" fill="none" stroke={C} strokeWidth="2.5" strokeDasharray="22 10" />
+      <rect x="10" y="26" width="32" height="28" {...line} />
+      <path d="M26 26 C18 13 9 20 18 26 M26 26 C34 13 43 20 34 26" {...line} strokeLinecap="round" />
+      <circle cx="51" cy="46" r="8" {...line} />
+      <circle cx="51" cy="46" r="2.5" fill={N} />
+      <path d="M51 38 C52 24 62 22 56 10 C52 4 44 10 48 15" fill="none" stroke={R} strokeWidth="2.5" strokeLinecap="round" />
     </>
   ),
   house: (
@@ -87,17 +93,17 @@ const icons: Record<ChristmasIconName, ReactNode> = {
       <circle cx="32" cy="50" r="1.8" fill={N} />
     </>
   ),
-  seat: (
+  party: (
     <>
       <g transform="translate(2 2)">
-        <rect x="6" y="20" width="32" height="7" rx="1.5" fill={S} />
-        <rect x="38" y="34" width="18" height="6" rx="1.5" fill={B} />
+        <path d="M10 56 L22 24 L42 44 Z" fill={P} />
+        <path d="M17 38 L30 51" stroke={S} strokeWidth="5" />
       </g>
-      <rect x="6" y="20" width="32" height="7" rx="1.5" {...line} />
-      <path d="M10 27 V54 M34 27 V54" stroke={N} strokeWidth="2.5" strokeLinecap="round" />
-      <rect x="38" y="34" width="18" height="6" rx="1.5" {...line} />
-      <path d="M54 34 V14 M41 40 V54 M53 40 V54" stroke={N} strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M14 14 L16 10 L18 14 L22 14 L19 17 L20 21" fill="none" stroke={R} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M10 56 L22 24 L42 44 Z" {...line} strokeLinejoin="round" />
+      <path d="M31 30 Q32 18 42 17 M37 36 Q48 30 56 36" {...line} strokeLinecap="round" />
+      <circle cx="49" cy="12" r="4" fill={S} stroke={N} strokeWidth="2" />
+      <circle cx="55" cy="25" r="3.5" fill={G} stroke={N} strokeWidth="2" />
+      <circle cx="30" cy="10" r="3.5" fill={R} stroke={N} strokeWidth="2" />
     </>
   ),
   mug: (
@@ -136,57 +142,30 @@ const icons: Record<ChristmasIconName, ReactNode> = {
       <path d="M54 52 L56 48 L58 52 L62 52 L59 55" fill="none" stroke={R} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
-  fireplace: (
+  sock: (
     <>
       <g transform="translate(2 2)">
-        <rect x="8" y="18" width="48" height="38" fill={R} />
-        <path d="M18 56 V39 A14 14 0 0 1 46 39 V56 Z" fill={N} />
-        <path d="M32 54 C22 50 26 41 30 36 C30 42 34 42 33 34 C40 40 43 50 32 54 Z" fill={S} />
+        <path d="M22 18 H40 V36 L50 44 C56 50 49 59 41 55 L24 44 C22 42 22 40 22 37 Z" fill={R} />
+        <rect x="19" y="9" width="24" height="10" rx="3" fill={C} />
       </g>
-      <rect x="8" y="18" width="48" height="38" {...line} />
-      <path d="M18 56 V39 A14 14 0 0 1 46 39 V56" {...line} />
-      <path d="M8 28 H15 M49 28 H56 M8 40 H15 M49 40 H56" stroke={C} strokeWidth="2" />
-      <rect x="4" y="12" width="56" height="7" rx="1.5" fill={C} stroke={N} strokeWidth="2.5" />
+      <path d="M22 18 H40 V36 L50 44 C56 50 49 59 41 55 L24 44 C22 42 22 40 22 37 Z" {...line} strokeLinejoin="round" />
+      <rect x="19" y="9" width="24" height="10" rx="3" {...line} />
+      <path d="M22 27 H40" stroke={C} strokeWidth="3" />
+      <path d="M44 55 Q45 47 52 46" {...line} />
     </>
   ),
-  reindeer: (
+  snowflake: (
     <>
-      <path d="M21 31 L11 28 L19 36 Z" fill={T} stroke={N} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M43 31 L53 28 L45 36 Z" fill={T} stroke={N} strokeWidth="2" strokeLinejoin="round" />
-      <g transform="translate(2 2)">
-        <ellipse cx="32" cy="38" rx="13" ry="15" fill={T} />
-        <circle cx="32" cy="50" r="5" fill={R} />
-      </g>
-      <ellipse cx="32" cy="38" rx="13" ry="15" {...line} />
-      <path d="M25 25 C21 18 15 16 13 8 M18 17 L11 18 M39 25 C43 18 49 16 51 8 M46 17 L53 18" {...line} strokeLinecap="round" />
-      <circle cx="27" cy="36" r="2" fill={N} />
-      <circle cx="37" cy="36" r="2" fill={N} />
-      <circle cx="32" cy="50" r="5" {...line} />
-    </>
-  ),
-  candle: (
-    <>
-      <g transform="translate(2 2)">
-        <rect x="24" y="24" width="16" height="30" fill={C} />
-        <path d="M24 31 L40 27 M24 39 L40 35 M24 47 L40 43" stroke={R} strokeWidth="3" />
-        <path d="M32 5 C26 13 28 19 32 20 C36 19 38 13 32 5 Z" fill={S} />
-        <path d="M10 56 C12 50 18 50 21 54 C17 58 13 58 10 56 Z M54 56 C52 50 46 50 43 54 C47 58 51 58 54 56 Z" fill={G} />
-      </g>
-      <rect x="24" y="24" width="16" height="30" {...line} />
-      <path d="M32 5 C26 13 28 19 32 20 C36 19 38 13 32 5 Z" fill="none" stroke={N} strokeWidth="2" />
-      <path d="M32 20 V24 M14 56 H50" stroke={N} strokeWidth="2.5" strokeLinecap="round" />
-    </>
-  ),
-  bell: (
-    <>
-      <g transform="translate(2 2)">
-        <path d="M32 12 C20 12 18 24 18 34 C18 40 14 44 12 46 H52 C50 44 46 40 46 34 C46 24 44 12 32 12 Z" fill={S} />
-        <circle cx="32" cy="50" r="4.5" fill={R} />
-      </g>
-      <path d="M32 12 C20 12 18 24 18 34 C18 40 14 44 12 46 H52 C50 44 46 40 46 34 C46 24 44 12 32 12 Z" {...line} strokeLinejoin="round" />
-      <circle cx="32" cy="50" r="4.5" {...line} />
-      <path d="M28 12 Q32 5 36 12" {...line} />
-      <path d="M8 22 L4 18 M7 30 L2 30 M56 22 L60 18 M57 30 L62 30" stroke={N} strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="34" cy="34" r="24" fill={B} />
+      <circle cx="32" cy="32" r="24" {...line} />
+      <path
+        d="M32 14 V50 M16.4 23 L47.6 41 M16.4 41 L47.6 23 M27 16 L32 21 L37 16 M27 48 L32 43 L37 48"
+        fill="none"
+        stroke={C}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </>
   ),
 };

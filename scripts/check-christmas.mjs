@@ -55,7 +55,7 @@ if (christmasResultFromChoices([...full, full[0]]) !== null) fail('a doubled ans
 if (christmasResultFromChoices(full.map((p, i) => (i === 3 ? { ...p, choiceId: 'zzz' } : p))) !== null) fail('an unknown choice gives a result');
 pass('only a complete, clean set gives a result');
 
-// Every possible run gives a result (4^8 × 3 runs: walked in full).
+// Every possible run gives a result (4^9 runs: walked in full).
 const counts = Object.fromEntries(CHRISTMAS_TYPES.map((t) => [t, 0]));
 let runs = 0;
 const walk = (i, pairs) => {

@@ -10,7 +10,7 @@ import { ORNAMENT_COLOUR, Ornaments } from '@/components/festival/christmas/Orna
 import { Tree } from '@/components/festival/christmas/Scene';
 import { TvStage } from '@/components/festival/christmas/TvStage';
 import { festivals, qrInvite, tv } from '@/content/th/booth';
-import { christmasTv, type ChristmasIconName } from '@/content/th/christmas';
+import { christmasTv, christmasTypes, type ChristmasType } from '@/content/th/christmas';
 import { common } from '@/content/th/common';
 import type { WallData } from '@/lib/booth-wall';
 import type { EventText } from '@/lib/events';
@@ -39,7 +39,7 @@ export function ChristmasDisplay({ wall, event, qrUrl }: { wall: WallData; event
       {wall.flowers.map((f, i) => (
         <div key={f.id} className={styles.bar}>
           <span className={styles.barIcon}>
-            <ChristmasIcon name={f.id as ChristmasIconName} />
+            <ChristmasIcon name={christmasTypes[f.id as ChristmasType].icon} />
           </span>
           <span className={styles.barBody}>
             <span className={styles.barName}>{f.name}</span>

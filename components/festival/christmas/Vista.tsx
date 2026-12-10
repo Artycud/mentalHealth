@@ -100,56 +100,51 @@ const SCENES: Scene[] = [
       </>
     ),
   },
-  // 2 · "your energy like a phone's battery": a big battery charging off a candy-cane cable
+  // 2 · "your energy like the tree's lights": a big tree, its bulbs blinking
   {
-    sky: ['#9fd2f2', '#e2f3fe'],
+    sky: ['#2f4f86', '#6f93c4'],
     tint: 'rgba(120,190,255,0.18)',
     art: (
       <>
-        <Ground y={160} />
-        <Tree x={60} y={168} k={1.3} />
-        <Tree x={510} y={168} k={1.2} />
-        <path d="M30 120 Q80 100 130 112" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" />
-        <path d="M30 120 Q80 100 130 112" fill="none" stroke="#E8423F" strokeWidth="9" strokeDasharray="9 9" strokeLinecap="round" />
-        <rect x="128" y="62" width="300" height="100" rx="20" fill="#FFF8EC" stroke="#1B2B5E" strokeWidth="5" />
-        <rect x="428" y="94" width="20" height="36" rx="6" fill="#1B2B5E" />
-        {['#E8423F', '#FF8A3D', '#FFD66B', '#9ad96f', '#2BB673'].map((c, i) => (
-          <rect key={c} className={s.charge} style={{ animationDelay: `${i * 0.45}s` }} x={146 + i * 54} y={78} width="44" height="68" rx="8" fill={c} />
+        <Ground y={168} />
+        <Tree x={70} y={170} k={1.1} />
+        <Tree x={494} y={170} />
+        <rect x="270" y="164" width="20" height="18" fill="#8a5434" />
+        <path d="M280 14 L338 76 H312 L362 124 H332 L386 168 H174 L228 124 H198 L248 76 H222 Z" fill="#1c7a45" />
+        {[[272, 48], [296, 68], [258, 82], [290, 100], [322, 112], [240, 114], [268, 130], [214, 152], [256, 158], [306, 148], [348, 156]].map(([x, y], i) => (
+          <circle key={i} className={s.twinkle} style={{ animationDelay: `${i * 0.3}s`, ...GLOW }} cx={x} cy={y} r="6" fill={['#FFD66B', '#E8423F', '#9EF0B8'][i % 3]} />
         ))}
-        <path d="M284 40 l-18 30 h14 l-6 26 l22 -34 h-14 Z" transform="translate(0 -22)" fill="#FFD66B" stroke="#b8892a" strokeWidth="2" className={s.twinkle} />
-        {[150, 210, 270, 330, 390].map((x, i) => (
-          <circle key={x} className={s.twinkle} style={{ animationDelay: `${i * 0.3}s` }} cx={x} cy={58} r="4" fill={['#FFD66B', '#E8423F', '#9EF0B8'][i % 3]} />
-        ))}
+        <path d="M280 2 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1 Z" fill="#FFD66B" style={GLOW} />
       </>
     ),
   },
-  // 3 · "your head like a screen": a monitor in a Santa hat, tabs open, a loader spinning
+  // 3 · "your head like present wrapping": a table of boxes, paper and loose ribbon
   {
     sky: ['#bfe3fa', '#f1faff'],
     tint: 'rgba(160,220,255,0.18)',
     art: (
       <>
-        <Ground y={168} />
-        <Tree x={64} y={170} k={1.3} />
-        <Tree x={506} y={170} k={1.2} />
-        <g transform="translate(50 47) scale(0.82)">
-        <rect x="236" y="150" width="88" height="10" rx="3" fill="#8a5434" />
-        <rect x="262" y="136" width="36" height="16" fill="#6b3d22" />
-        <rect x="140" y="24" width="280" height="116" rx="12" fill="#1B2B5E" />
-        <rect x="150" y="34" width="260" height="96" rx="4" fill="#FFF8EC" />
-        <rect x="150" y="34" width="260" height="16" fill="#e6d6bd" />
-        <rect x="156" y="38" width="56" height="12" rx="3" fill="#E8423F" />
-        <rect x="216" y="38" width="56" height="12" rx="3" fill="#2BB673" />
-        <rect x="276" y="38" width="56" height="12" rx="3" fill="#FFD66B" />
-        <rect x="336" y="38" width="56" height="12" rx="3" fill="#0078BF" />
-        <circle className={s.spin} cx="280" cy="90" r="22" fill="none" stroke="#E8423F" strokeWidth="7" strokeDasharray="30 108" strokeLinecap="round" />
-        <rect x="166" y="64" width="62" height="6" rx="3" fill="#d9c9b0" />
-        <rect x="166" y="78" width="46" height="6" rx="3" fill="#d9c9b0" />
-        <rect x="334" y="64" width="62" height="6" rx="3" fill="#d9c9b0" />
-        <rect x="350" y="78" width="46" height="6" rx="3" fill="#d9c9b0" />
-        <path d="M382 28 L420 -4 L440 34 Z" fill="#E8423F" />
-        <path d="M376 32 Q408 40 444 30" stroke="#fff" strokeWidth="9" fill="none" strokeLinecap="round" />
-        <circle cx="422" cy="-4" r="9" fill="#fff" />
+        <rect width="560" height="200" fill="#cfe6df" />
+        <rect y="152" width="560" height="48" fill="#b5703e" />
+        <rect y="152" width="560" height="7" fill="#8a5434" />
+        {[
+          [70, 100, 72, 52, '#E8423F', '#FFD66B'],
+          [150, 118, 50, 34, '#0078BF', '#FFF8EC'],
+          [232, 92, 88, 60, '#2BB673', '#E8423F'],
+          [250, 56, 52, 36, '#FF48B0', '#FFD66B'],
+          [336, 112, 56, 40, '#FFB511', '#0078BF'],
+        ].map(([x, y, w, h, box, tie]) => (
+          <g key={`${x}-${y}`}>
+            <rect x={x as number} y={y as number} width={w as number} height={h as number} fill={box as string} />
+            <rect x={(x as number) + (w as number) / 2 - 5} y={y as number} width="10" height={h as number} fill={tie as string} />
+          </g>
+        ))}
+        <rect x="408" y="130" width="100" height="22" rx="11" fill="#FFF8EC" stroke="#d9c9b0" strokeWidth="2" />
+        <circle cx="497" cy="141" r="6" fill="#d9c9b0" />
+        <circle cx="46" cy="142" r="12" fill="none" stroke="#E8423F" strokeWidth="7" />
+        <path d="M46 154 C90 190 130 150 190 176 S300 150 340 182 S440 160 500 180" fill="none" stroke="#E8423F" strokeWidth="5" strokeLinecap="round" />
+        <g className={s.pin}>
+          <path d="M276 40 c-18 -22 -34 -4 -12 6 M276 40 c18 -22 34 -4 12 6" fill="none" stroke="#E8423F" strokeWidth="6" strokeLinecap="round" />
         </g>
       </>
     ),
@@ -225,38 +220,43 @@ const SCENES: Scene[] = [
       </>
     ),
   },
-  // 6 · "where you sit in class": rows of desks, one seat glowing with a star above
+  // 6 · "where you stand at the party": dance floor, snack table, sofa by a tree, curtain
   {
-    sky: ['#c9e6f7', '#f3fbff'],
-    tint: 'rgba(200,225,255,0.16)',
+    sky: ['#ffd0c2', '#fff0e6'],
+    tint: 'rgba(255,140,150,0.2)',
     art: (
       <>
-        <rect width="560" height="200" fill="#cfe6df" />
-        <rect y="168" width="560" height="32" fill="#c98a52" />
+        <rect width="560" height="200" fill="#f4c9b8" />
+        <rect y="158" width="560" height="42" fill="#c98a52" />
         <path d="M0 22 Q140 46 280 22 T560 22" fill="none" stroke="#1c7a45" strokeWidth="7" strokeLinecap="round" />
         {[30, 110, 190, 270, 350, 430, 510].map((x, i) => (
           <circle key={x} className={s.twinkle} style={{ animationDelay: `${i * 0.25}s` }} cx={x} cy={i % 2 ? 40 : 32} r="4" fill={['#FFD66B', '#E8423F', '#9EF0B8'][i % 3]} />
         ))}
-        <rect x="170" y="52" width="220" height="62" rx="4" fill="#1f5a3c" stroke="#8a5434" strokeWidth="6" />
-        <path d="M280 62 l14 22 h-28 Z M280 72 l18 28 h-36 Z" fill="#fff" opacity="0.85" />
-        <path d="M200 100 H250 M310 100 H360" stroke="#fff" strokeWidth="2.5" opacity="0.6" strokeLinecap="round" />
-        {[0, 1].map((row) =>
-          [0, 1, 2, 3, 4].map((col) => {
-            const x = 90 + col * 95 + row * 24;
-            const y = 124 + row * 36;
-            const me = row === 1 && col === 2;
-            return (
-              <g key={`${row}-${col}`}>
-                <rect x={x} y={y + 12} width="54" height="8" rx="2" fill={me ? '#FFD66B' : '#fff8ec'} style={me ? GLOW : undefined} />
-                <path d={`M${x + 8} ${y + 20} V${y + 34} M${x + 46} ${y + 20} V${y + 34}`} stroke="#8a5434" strokeWidth="4" />
-                <rect x={x + 10} y={y - 4} width="34" height="14" rx="4" fill={me ? '#E8423F' : ['#0078BF', '#2BB673', '#FF48B0'][col % 3]} opacity={me ? 1 : 0.9} />
-              </g>
-            );
-          }),
-        )}
-        <g className={s.pin} style={{ filter: 'drop-shadow(0 0 6px #FFC94A)' }}>
-          <path d="M280 96 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1 Z" transform="translate(40 0)" fill="#FFD66B" stroke="#b8892a" strokeWidth="2" />
+        {/* sofa beside a tree */}
+        <Tree x={100} y={160} k={1.6} />
+        <rect x="108" y="122" width="72" height="30" rx="10" fill="#0078BF" />
+        <rect x="102" y="142" width="84" height="22" rx="8" fill="#005f99" />
+        {/* dance floor */}
+        <ellipse cx="248" cy="174" rx="62" ry="14" fill="#FF7EB6" opacity="0.7" />
+        <g className={s.dance}>
+          <circle cx="228" cy="132" r="10" fill="#ffd0a0" />
+          <path d="M214 172 Q228 124 242 172 Z" fill="#E8423F" />
         </g>
+        <g className={`${s.dance} ${s.late}`}>
+          <circle cx="268" cy="132" r="10" fill="#ffd0a0" />
+          <path d="M254 172 Q268 124 282 172 Z" fill="#2BB673" />
+        </g>
+        {/* snacks and drinks */}
+        <rect x="326" y="136" width="104" height="10" rx="2" fill="#FFF8EC" />
+        <path d="M336 146 V174 M420 146 V174" stroke="#8a5434" strokeWidth="6" />
+        <rect x="340" y="114" width="16" height="22" rx="3" fill="#E8423F" />
+        <circle cx="378" cy="129" r="7" fill="#b5703e" />
+        <circle cx="393" cy="129" r="7" fill="#c98250" />
+        <rect x="406" y="120" width="12" height="16" rx="3" fill="#FFD66B" />
+        {/* the way out, behind a curtain */}
+        <rect x="462" y="66" width="62" height="96" fill="#6b3d22" />
+        <path d="M454 62 H500 Q492 112 470 128 Q486 146 480 164 H454 Z" fill="#a81e1e" />
+        <circle cx="514" cy="116" r="4" fill="#FFD66B" />
       </>
     ),
   },
@@ -285,37 +285,7 @@ const SCENES: Scene[] = [
       </>
     ),
   },
-  // 8 · Santa's house: a big lit house, magic sparkles, a sleigh crossing the sky
-  {
-    sky: ['#ffe29a', '#fff6d6'],
-    tint: 'rgba(255,215,100,0.32)',
-    art: (
-      <>
-        <Ground y={156} />
-        <House x={190} y={166} w={190} h={116} wood="#c9553f" chimney />
-        <path d="M200 84 L285 20 L370 84" fill="none" stroke="#FFD66B" strokeWidth="4" strokeDasharray="1 9" strokeLinecap="round" />
-        <rect x="270" y="130" width="30" height="36" rx="15" fill="#FFD86B" style={GLOW} />
-        <g className={s.sleigh}>
-          <path d="M0 0 q14 -16 34 -6 l16 0 q-4 12 -24 12 h-26 z" fill="#E8423F" stroke="#1B2B5E" strokeWidth="2" />
-          <path d="M-6 14 q30 6 62 0" fill="none" stroke="#1B2B5E" strokeWidth="2.5" strokeLinecap="round" />
-          <ellipse cx="68" cy="2" rx="10" ry="6" fill="#B5703E" />
-          <path d="M60 -2 L50 -8 M76 -2 L84 -8" stroke="#5a3019" strokeWidth="2.5" strokeLinecap="round" />
-        </g>
-        {[[120, 70], [450, 60], [160, 120], [430, 112]].map(([x, y], i) => (
-          <path key={i} className={s.twinkle} style={{ animationDelay: `${i * 0.4}s` }} d={`M${x} ${y - 8} l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z`} fill="#FFD66B" />
-        ))}
-        {[[214, '#E8423F', 26], [258, '#0078BF', 34], [314, '#2BB673', 28]].map(([x, c, w], i) => (
-          <g key={x as number} className={s.hop} style={{ animationDelay: `${i * 0.35}s` }}>
-            <rect x={x as number} y={190 - (w as number)} width={w as number} height={w as number} fill={c as string} />
-            <rect x={(x as number) + (w as number) / 2 - 3} y={190 - (w as number)} width="6" height={w as number} fill="#FFD66B" />
-          </g>
-        ))}
-        <Tree x={90} y={162} k={1.2} />
-        <Tree x={480} y={162} k={1.2} />
-      </>
-    ),
-  },
-  // 9 · the party: a stage of coloured lights, music notes drifting up
+  // 8 · the party: a stage of coloured lights, music notes drifting up
   {
     sky: ['#3a2a78', '#7a3a96'],
     tint: 'rgba(200,120,255,0.26)',
@@ -344,6 +314,36 @@ const SCENES: Scene[] = [
             ♪
           </text>
         ))}
+      </>
+    ),
+  },
+  // 9 · Santa's house: a big lit house, magic sparkles, a sleigh crossing the sky
+  {
+    sky: ['#ffe29a', '#fff6d6'],
+    tint: 'rgba(255,215,100,0.32)',
+    art: (
+      <>
+        <Ground y={156} />
+        <House x={190} y={166} w={190} h={116} wood="#c9553f" chimney />
+        <path d="M200 84 L285 20 L370 84" fill="none" stroke="#FFD66B" strokeWidth="4" strokeDasharray="1 9" strokeLinecap="round" />
+        <rect x="270" y="130" width="30" height="36" rx="15" fill="#FFD86B" style={GLOW} />
+        <g className={s.sleigh}>
+          <path d="M0 0 q14 -16 34 -6 l16 0 q-4 12 -24 12 h-26 z" fill="#E8423F" stroke="#1B2B5E" strokeWidth="2" />
+          <path d="M-6 14 q30 6 62 0" fill="none" stroke="#1B2B5E" strokeWidth="2.5" strokeLinecap="round" />
+          <ellipse cx="68" cy="2" rx="10" ry="6" fill="#B5703E" />
+          <path d="M60 -2 L50 -8 M76 -2 L84 -8" stroke="#5a3019" strokeWidth="2.5" strokeLinecap="round" />
+        </g>
+        {[[120, 70], [450, 60], [160, 120], [430, 112]].map(([x, y], i) => (
+          <path key={i} className={s.twinkle} style={{ animationDelay: `${i * 0.4}s` }} d={`M${x} ${y - 8} l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z`} fill="#FFD66B" />
+        ))}
+        {[[214, '#E8423F', 26], [258, '#0078BF', 34], [314, '#2BB673', 28]].map(([x, c, w], i) => (
+          <g key={x as number} className={s.hop} style={{ animationDelay: `${i * 0.35}s` }}>
+            <rect x={x as number} y={190 - (w as number)} width={w as number} height={w as number} fill={c as string} />
+            <rect x={(x as number) + (w as number) / 2 - 3} y={190 - (w as number)} width="6" height={w as number} fill="#FFD66B" />
+          </g>
+        ))}
+        <Tree x={90} y={162} k={1.2} />
+        <Tree x={480} y={162} k={1.2} />
       </>
     ),
   },

@@ -1,12 +1,11 @@
 /**
  * The Christmas booth: "เทศกาลคริสต์มาสของฉัน เป็นแบบไหนนะ?"
  *
- * The student council's nine questions (2026-12-07), told as a walk through
- * Christmas Eve towards a present at the end. Their wording is kept; typos are
- * fixed and their planning notes left out. The two questions they marked for
- * deletion (homework, keyboard) are not here. Each question carries a short
- * `scene` and `story` line that ties it into the walk; those, the four result
- * types and which answer points at which type are DRAFTS awaiting council review.
+ * The student council's nine questions and four results (revised 2026-12-09), told
+ * as a walk through Christmas Eve towards a present at the end. Their wording is
+ * kept; typos are fixed and their planning notes left out. Each question's `scene`
+ * and `story` line, and which answer points at which result, are DRAFTS awaiting
+ * council review. The result ids are older than their names (they are stored).
  *
  * Kiosk only for now: there is no `ticket` on the festival (content/th/booth.ts),
  * so the phone's /booth stays closed during this booth.
@@ -21,7 +20,8 @@ export const CHRISTMAS_TYPES: readonly ChristmasType[] = ['fireplace', 'reindeer
 
 export interface ChristmasResultType {
   id: ChristmasType;
-  /** "คริสต์มาสข้างเตาผิง": the big name on the result. */
+  icon: ChristmasIconName;
+  /** "ไฟประดับวิ้งวับ": the big name on the result. */
   name: string;
   /** A few words for the chip under it. */
   word: string;
@@ -32,45 +32,47 @@ export interface ChristmasResultType {
 export const christmasTypes: Record<ChristmasType, ChristmasResultType> = {
   fireplace: {
     id: 'fireplace',
-    name: 'คริสต์มาสข้างเตาผิง',
-    word: 'อุ่น และเต็มพลัง',
-    body: 'ปีนี้ใจคุณมีไฟอุ่น ๆ อยู่ข้างใน แบ่งความอุ่นนี้ให้คนรอบตัวบ้างนะ',
-  },
-  reindeer: {
-    id: 'reindeer',
-    name: 'คริสต์มาสของเรนเดียร์',
-    word: 'ไปตามจังหวะของตัวเอง',
-    body: 'ปีนี้คุณเดินทางแบบสบาย ๆ ไม่รีบ ไม่ฝืน จังหวะแบบนี้แหละที่ดีกับใจ',
+    icon: 'lights',
+    name: 'ไฟประดับวิ้งวับ',
+    word: 'พร้อมส่งต่อพลัง',
+    body: 'ใจฟู พร้อมส่งต่อความอบอุ่นให้คนรอบข้าง',
   },
   candle: {
     id: 'candle',
-    name: 'คริสต์มาสแสงเทียน',
-    word: 'ขอพักสักหน่อย',
-    body: 'ปีนี้ใช้พลังไปเยอะ ไฟดวงเล็กก็ยังสว่างอยู่นะ คริสต์มาสนี้ให้ตัวเองได้พักบ้าง',
+    icon: 'sock',
+    name: 'ถุงเท้าอุ่น ๆ',
+    word: 'ต้องการการโอบกอด',
+    body: 'ใจเริ่มบางหรือแอบล้า อนุญาตให้ตัวเองพักผ่อน หรือลองคุยกับคนที่ทำให้คุณรู้สึกอบอุ่นจริง ๆ ดูได้นะ คุณเก่งมากแล้ว',
+  },
+  reindeer: {
+    id: 'reindeer',
+    icon: 'snowflake',
+    name: 'หิมะโปรยเบา ๆ',
+    word: 'ขอเวลาอยู่กับตัวเอง',
+    body: 'ชอบความสงบหรือกำลังทบทวนตัวเองเงียบ ๆ ไม่ต้องฝืนจอย ขอแค่สบายใจก็พอนะ',
   },
   bell: {
     id: 'bell',
-    name: 'คริสต์มาสกระดิ่งดังรัว',
-    word: 'หัวยุ่ง เรื่องเยอะ',
-    body: 'ปีนี้มีเสียงในหัวดังทั้งปี ไม่ต้องจัดการทุกเรื่องพร้อมกันก็ได้ ค่อย ๆ วางลงทีละเรื่อง',
+    icon: 'wrap',
+    name: 'กล่องของขวัญ ที่กำลังประกอบร่าง',
+    word: 'อารมณ์ผสมหลายฟีล',
+    body: 'วันนี้อารมณ์ผสมกันหลายฟีล แต่ทุกเรื่องราวกำลังพาคุณเติบโต แวะมารับกำลังใจและของขวัญปิดท้ายกัน',
   },
 };
 
 /** The small picture beside each question (components/festival/christmas/ChristmasIcon). */
 export type ChristmasIconName =
   | 'ornament'
-  | 'battery'
-  | 'laptop'
+  | 'lights'
+  | 'wrap'
   | 'house'
   | 'snowman'
-  | 'seat'
+  | 'party'
   | 'mug'
   | 'gift'
   | 'music'
-  | 'fireplace'
-  | 'reindeer'
-  | 'candle'
-  | 'bell';
+  | 'sock'
+  | 'snowflake';
 
 export interface ChristmasChoice {
   /** Stable machine id, stored in the answer table. */
@@ -83,7 +85,7 @@ export interface ChristmasChoice {
 }
 
 export interface ChristmasQuestion {
-  /** 'xq1'…'xq9': never the Loy Krathong 'q1'…'q5', so the admin can tell them apart. */
+  /** 'xq1'…'xq9', stored with answers, so not renumbered when the order changes; never the Loy Krathong 'q1'…'q5', so the admin can tell them apart. */
   id: string;
   /** Where on the walk this is ("ห้องนั่งเล่น"). */
   scene: string;
@@ -99,82 +101,81 @@ const NB = ' '; // keeps "1 ชิ้น" on one line
 
 const c = (id: string, label: string, sub: string, points: ChristmasType): ChristmasChoice => ({ id, label, sub, points });
 
+/** The council's four moods of company, the same for family and for friends. */
+const together = (): ChristmasChoice[] => [
+  c('by-the-fire', 'นั่งผิงเตาผิง อุ่น ๆ ด้วยกัน', 'ปลอดภัย อบอุ่นใจ อยากเก็บโมเมนต์นี้ไว้นาน ๆ', 'fireplace'),
+  c('cocoa-chat', 'จิบโกโก้ร้อน คุยกันเพลิน ๆ', 'สบายใจ มีที่ให้ระบาย คิดถึงทีไรก็อุ่นใจ', 'fireplace'),
+  c('soft-songs', 'เปิดเพลงคริสต์มาส คลอเบา ๆ ในห้อง', 'เรื่อย ๆ ชิล ๆ อยู่ด้วยกันแบบไม่กดดัน', 'reindeer'),
+  c('watching-snow', 'นั่งคนเดียวเงียบ ๆ มองหิมะนอกหน้าต่าง', 'ช่วงนี้รู้สึกห่างเหิน หรืออยากอยู่กับตัวเองมากกว่า', 'candle'),
+];
+
 export const christmasQuiz: ChristmasQuestion[] = [
   {
     id: 'xq1',
     scene: 'ห้องนั่งเล่น',
     story: 'คืนก่อนคริสต์มาส นั่งข้างต้นไม้ แล้วนึกย้อนไปทั้งปี',
-    headline: `ถ้าเปรียบความรู้สึก ในปีนี้ กับสิ่งของ 1${NB}ชิ้น จะเป็นอะไรดี?`,
+    headline: `ถ้าเปรียบความรู้สึก ในปีนี้ กับสิ่งของ 1${NB}ชิ้น จะเปรียบมัน ว่าอย่างไรดี?`,
     icon: 'ornament',
     choices: [
-      c('fireplace', 'เตาผิง', 'มีพลัง มีความสุข', 'fireplace'),
-      c('wilted-tree', 'ต้นคริสต์มาสเหี่ยว ๆ', 'นิ่ง ๆ ไม่สบอารมณ์', 'candle'),
-      c('reindeer', 'เรนเดียร์', 'สบาย ๆ มีพลังงาน', 'reindeer'),
-      c('bell', 'กระดิ่ง', 'วุ่นวาย ปัญหาเยอะ', 'bell'),
+      c('fireplace', 'เตาผิง', 'มีพลัง กระตือรือร้น', 'fireplace'),
+      c('wilted-tree', 'ต้นคริสต์มาสเหี่ยว ๆ', 'หมดไฟ เบื่อหน่าย', 'candle'),
+      c('reindeer', 'เรนเดียร์', 'อบอุ่น สบาย ๆ', 'reindeer'),
+      c('bell', 'กระดิ่ง', 'วุ่นวาย กดดัน', 'bell'),
     ],
   },
   {
     id: 'xq2',
-    scene: 'หน้าประตูบ้าน',
-    story: 'ได้เวลาออกตามหาของขวัญ เช็กพลังก่อนออกเดินทาง',
-    headline: 'ถ้าเปรียบพลังกายพลังใจ ตอนนี้ กับแบตมือถือ จะอยู่ประมาณไหน?',
-    icon: 'battery',
+    scene: 'ต้นคริสต์มาส',
+    story: 'ก่อนออกตามหาของขวัญ ลองเปิดไฟบนต้นดูก่อน',
+    headline: 'ถ้าเปรียบพลังกายพลังใจ ตอนนี้ กับไฟประดับ บนต้นคริสต์มาส ไฟดวงนี้ สว่างแค่ไหน?',
+    icon: 'lights',
     choices: [
-      c('full', '100%', 'เต็มเปี่ยมม', 'fireplace'),
-      c('plenty', '70%', 'ยังเหลืออยู่', 'reindeer'),
-      c('low', '30%', 'ใกล้หมดแล้ว', 'candle'),
-      c('empty', '0%', 'แดงเถือก', 'candle'),
+      c('full', 'สว่างจ้าเต็มดวง 100%', 'พลังล้นเหลือ พร้อมลุยทุกกิจกรรม', 'fireplace'),
+      c('plenty', 'สว่างอบอุ่น กำลังดี 70%', 'ยังมีแรงไปต่อได้สบาย ๆ', 'reindeer'),
+      c('low', 'กะพริบแผ่ว ๆ ใกล้ดับ 30%', 'เริ่มล้าแล้ว ต้องการเวลาพักชาร์จพลัง', 'candle'),
+      c('empty', 'มืดสนิท ไฟไม่เข้า 0%', 'หมดแรงเกลี้ยง อยากนอนนิ่ง ๆ แบบไม่รับรู้อะไร', 'candle'),
     ],
   },
   {
     id: 'xq3',
-    scene: 'กางแผนที่',
-    story: 'กางแผนที่ดูทาง แต่ในหัวตอนนี้…',
-    headline: 'ถ้าเปรียบหัวสมองช่วงนี้ กับหน้าจอคอม หรือแท็บเล็ต เป็นแบบไหน?',
-    icon: 'laptop',
+    scene: 'โต๊ะห่อของขวัญ',
+    story: 'แวะโต๊ะห่อของขวัญ แล้วมองดูเรื่องที่อยู่ในหัว',
+    headline: 'ถ้าเปรียบสิ่งที่อยู่ในหัว ปีนี้ กับการห่อของขวัญ คริสต์มาส ตอนนี้เป็นแบบไหน?',
+    icon: 'wrap',
     choices: [
-      c('one-tab', 'เปิดแค่แท็บเดียว', '', 'reindeer'),
-      c('many-tabs', 'เปิดหลายแท็บ', 'แต่ยังสลับทัน', 'fireplace'),
-      c('thirty-tabs', 'เปิด 30 แท็บพร้อมกัน', '', 'bell'),
-      c('frozen', 'เครื่องไม่โหลด', 'หมุนติ้ว', 'bell'),
+      c('wrapped', 'ห่อเสร็จเรียบร้อย พร้อมผูกโบ', '', 'reindeer'),
+      c('queued', 'มีหลายกล่อง แต่จัดคิวห่อทัน', '', 'fireplace'),
+      c('piled-up', 'กล่องกองพะเนิน กระดาษห่อไม่พอ', '', 'bell'),
+      c('tangled', 'เทปกาวติดมือ ด้ายพันกันไปหมด', '', 'bell'),
     ],
   },
   {
     id: 'xq4',
     scene: 'บ้านที่ไฟอุ่น ๆ',
     story: 'ระหว่างทาง ผ่านบ้านที่มีคนนั่งกินข้าวด้วยกัน',
-    headline: 'ช่วงเวลาที่ได้อยู่ กับครอบครัว เป็นแบบไหนนะ?',
+    headline: 'ถ้าเปรียบช่วงเวลา ที่ได้อยู่กับครอบครัว เป็นบรรยากาศ ในคืนคริสต์มาส จะเป็นฟีลไหน?',
     icon: 'house',
-    choices: [
-      c('keep-forever', 'อยากเก็บช่วงเวลานั้น ไว้ตลอดจัง', '', 'fireplace'),
-      c('miss-sometimes', 'คิดถึงบ้างบางที', '', 'candle'),
-      c('everyday', 'ก็เฉย ๆ นะ', 'เจอหน้ากันทุกวันอยู่แล้ว', 'reindeer'),
-    ],
+    choices: together(),
   },
   {
     id: 'xq5',
     scene: 'ลานหิมะ',
     story: 'เดินมาถึงลานหิมะกลางเมือง เจอเพื่อน ๆ พอดี',
-    headline: 'ถ้าเปรียบการเจอเพื่อน เหมือนเหตุการณ์อะไร?',
+    headline: 'ถ้าเปรียบช่วงเวลา ที่ได้อยู่กับเพื่อน เป็นบรรยากาศ ในคืนคริสต์มาส จะเป็นฟีลไหน?',
     icon: 'snowman',
-    choices: [
-      c('santa-gift', 'ได้ของขวัญจากซานต้า', 'มีความสุข', 'fireplace'),
-      c('alone-in-snow', 'นอนบนหิมะ นอกบ้านคนเดียว', 'เบื่อ ๆ โดดเดี่ยว', 'candle'),
-      c('no-cookies', 'ไม่กินคุกกี้', 'ไม่ชอบเลย', 'bell'),
-      c('snowman', 'ปั้นตุ๊กตาหิมะ', 'ตื่นเต้น', 'reindeer'),
-    ],
+    choices: together(),
   },
   {
     id: 'xq6',
-    scene: 'ห้องเรียน',
-    story: 'แวะโรงเรียน ห้องเรียนประดับไฟคริสต์มาสแล้ว',
-    headline: 'ถ้าเปรียบตัวเรา กับที่นั่งในห้องเรียน จะอยู่ตรงไหนนะ?',
-    icon: 'seat',
+    scene: 'งานปาร์ตี้',
+    story: 'มีคนชวนเข้างานปาร์ตี้คริสต์มาส',
+    headline: 'ถ้ามีงานปาร์ตี้ คริสต์มาส คุณมักจะไปยืน อยู่ตรงไหนของงาน?',
+    icon: 'party',
     choices: [
-      c('front', 'หน้าห้อง', 'พร้อมทำสิ่งใหม่ ๆ แล้ว', 'fireplace'),
-      c('middle', 'กลางห้อง', 'อยู่ได้กับทุกคน', 'reindeer'),
-      c('window', 'ริมหน้าต่าง', 'ไม่สนโลก อยู่คนเดียว', 'candle'),
-      c('back', 'หลังห้อง', 'ไม่มั่นใจ กลัว ๆ', 'bell'),
+      c('dance-floor', 'กลางฟลอร์เต้นรำ / หน้าเวที', '', 'fireplace'),
+      c('snacks', 'วงขนมและเครื่องดื่ม', '', 'reindeer'),
+      c('sofa', 'มุมโซฟาเงียบ ๆ ข้างต้นคริสต์มาส', '', 'candle'),
+      c('by-the-exit', 'แอบอยู่หลังม่าน / ประตูทางออก', '', 'bell'),
     ],
   },
   {
@@ -184,37 +185,36 @@ export const christmasQuiz: ChristmasQuestion[] = [
     headline: 'เครื่องดื่มอะไร จะช่วยให้เรา ก้าวผ่านวันนอย ๆ ไปได้?',
     icon: 'mug',
     choices: [
-      c('water', 'น้ำเปล่า', 'เรียบง่าย ปรับตัวได้ตลอด', 'reindeer'),
-      c('bubble-tea', 'ชานมไข่มุกหวานน้อย', 'แวะเติมพลัง แล้วไปลุยงานต่อ', 'fireplace'),
-      // The council asked for this line to differ from the bubble tea's: draft.
-      c('hot-chocolate', 'ช็อกโกแลตร้อน', 'ขอความอุ่น ๆ ให้ใจได้พักก่อน', 'candle'),
-      c('italian-soda', 'อิตาเลียนโซดา', 'ต้องการแรงบันดาลใจด่วน!', 'bell'),
+      c('water', 'น้ำเปล่า', 'เรียบง่าย สดชื่น เข้าได้กับทุกสถานการณ์', 'reindeer'),
+      c('spiced-tea', 'ชาเครื่องเทศอบเชย', 'แวะมาเติมพลังงาน แล้วไปลุยงานต่อ', 'fireplace'),
+      c('hot-chocolate', 'ช็อกโกแลตร้อน', 'นั่งจิบสบาย ๆ ท่ามกลางบรรยากาศแสนอบอุ่น', 'candle'),
+      c('cranberry-soda', 'แครนเบอร์รี่โซดา', 'หาแรงบันดาลใจใหม่ ๆ ให้ไอเดียกลับมาสดใส', 'bell'),
+    ],
+  },
+  {
+    id: 'xq9',
+    scene: 'เวทีดนตรี',
+    story: 'ได้ยินเสียงเพลงลอยมา ใกล้ถึงปลายทางแล้ว',
+    headline: 'เพลงแนวไหน ดูเหมาะกับเรา ในปีนี้กันนะ?',
+    icon: 'music',
+    choices: [
+      c('hip-hop', 'เพลง Hip-Hop', 'ชอบอะไรช้า ๆ นุ่ม ๆ มีสมาธิ', 'bell'),
+      c('pop', 'เพลง Pop', 'ชอบความรื่นเริง', 'fireplace'),
+      c('jazz', 'เพลง Low cortisol jazz', 'ชอบความอบอุ่น', 'candle'),
+      c('acoustic', 'เพลง Acoustic', 'ชอบความสบาย', 'reindeer'),
     ],
   },
   {
     id: 'xq8',
     scene: 'บ้านซานต้า',
-    story: 'ใกล้ถึงแล้ว! ซานต้าชะโงกหน้าออกมาถาม',
-    headline: `ถ้าเลือกของขวัญ จากซานต้าได้ 1${NB}ชิ้น อยากได้อะไร?`,
+    story: 'ถึงแล้ว! ซานต้าชะโงกหน้าออกมาถาม',
+    headline: `ถ้าเลือกของขวัญ จากซานต้าได้ 1${NB}ชิ้น อยากจะเลือกอะไร?`,
     icon: 'gift',
     choices: [
-      c('air', 'อากาศ', 'พอใจกับสิ่งที่มีแล้ว', 'reindeer'),
-      c('iphone', 'ไอโฟน', 'เหนื่อยมาทั้งปี ขอชิ้นใหญ่ ๆ', 'bell'),
-      c('jelly-bear', 'จอลลี่แบร์', 'กำลังใจเล็ก ๆ ก็ดีขึ้นแล้ว', 'candle'),
-      c('sweetheart', 'หวานใจ', 'อยากมีความรัก', 'fireplace'),
-    ],
-  },
-  {
-    id: 'xq9',
-    scene: 'งานปาร์ตี้',
-    story: 'ได้ยินเสียงเพลงลอยมา ปลายทางอยู่ตรงนั้นแล้ว',
-    headline: 'เพลงแนวไหน ดูเหมาะกับเรา ในปีนี้กันนะ?',
-    icon: 'music',
-    choices: [
-      c('rock', 'เพลงร็อก', 'กำลังสนุกกับชีวิต', 'fireplace'),
-      c('pop', 'เพลงป๊อป', 'ปล่อยตัวสบาย ๆ', 'reindeer'),
-      c('jazz', 'เพลงแจ๊ส', 'low cortisol', 'candle'),
-      c('love-song', 'เพลงรัก', 'งื้อ เขิน ๆ ใครอ่ะป่าว', 'fireplace'),
+      c('tumbler', 'แก้วเก็บความเย็น', 'อยากปรับตัวให้เข้ากับชีวิตประจำวัน', 'fireplace'),
+      c('blanket', 'ผ้าห่ม', 'เหนื่อยมาทั้งปี อยากพักช่วงคริสต์มาสและปีใหม่', 'candle'),
+      c('keychain', 'พวงกุญแจตุ๊กตาคริสต์มาส', 'กำลังใจเล็ก ๆ แต่ก็ทำให้รู้สึกดีขึ้นนะ', 'bell'),
+      c('headphones', 'หูฟังตัดเสียงรบกวน', 'ขอพื้นที่ส่วนตัว และหยุดความคิดฟุ้งซ่าน', 'reindeer'),
     ],
   },
 ];
@@ -264,9 +264,12 @@ export const christmasKiosk = {
   /** "ฉากที่ 3 จาก 9 · กางแผนที่" */
   sceneLine: (n: number, of: number, scene: string) => `ฉากที่ ${n} จาก ${of} · ${scene}`,
   quizHint: 'ปัดหิมะออก แล้วแตะกล่องของขวัญที่ตรงกับใจ · ไม่มีถูกผิด',
+  /** The pause between the last question and the result. */
+  reveal: 'เอาล่ะ หลังจากที่ได้ตอบคำถาม มาแล้ว เรามาดูผลกันเถอะ',
+  revealButton: 'ดูผลของฉัน',
   resultNote: 'เทศกาลคริสต์มาสของฉัน เป็นแบบ…',
-  thanksTitle: 'ขอบคุณที่มาร่วมงาน CUD Mental Health ในครั้งนี้',
-  thanksBody: 'ยังมีของขวัญสุดพิเศษรอคุณอยู่ที่ปลายทางของกิจกรรมนี้ มาตามหามันไปด้วยกันเถอะ',
+  thanksTitle: 'ขอบคุณที่ร่วมแชร์เรื่องราวไปกับพวกเรา',
+  thanksBody: 'คุณเก่งมาก ๆ ที่ได้ผ่านปีนี้มาอย่างเข้มแข็ง พวกเราสภานักเรียนยังมีของขวัญสุดพิเศษรอคุณอยู่ที่ปลายทางของกิจกรรมนี้ มาตามหามันไปด้วยกันเถอะ',
   disclaimer: '*แบบทดสอบนี้มีขึ้นเพื่อประเมินสุขภาพจิตในเบื้องต้นเท่านั้น และคำถามแต่ละข้อไม่มีถูกหรือผิด',
   /** The staff's line on the start screen: how many have played today. */
   given: (n: number) => `เล่นแล้ววันนี้ ${n} คน`,

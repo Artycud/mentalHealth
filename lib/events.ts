@@ -43,8 +43,8 @@ export const DEFAULT_EVENTS: Record<FestivalId, EventInfo> = {
   },
   christmas: {
     festival: 'christmas',
-    start: '2026-12-08',
-    end: '2026-12-09',
+    start: '2026-12-11',
+    end: '2026-12-17',
     time: eventFacts.boothTime,
     place: eventFacts.boothPlace,
   },
